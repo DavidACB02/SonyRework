@@ -1,6 +1,7 @@
 node_modules/
-cameras.enc
 *.enc
 *.key
-logs/
+.master*
+events.log
+*.log
 backups/

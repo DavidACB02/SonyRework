@@ -29,11 +29,24 @@
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;display:flex;flex-direction:column}
 
+/* ── Login ── */
+#login-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-box{background:var(--s1);border:1px solid var(--border2);border-radius:6px;padding:36px 40px;width:360px}
+.login-logo{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.login-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.login-sub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.1em;margin-bottom:28px}
+.login-field{margin-bottom:16px}
+.login-field label{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.login-input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:2px;padding:10px 12px;color:var(--text);font-family:var(--mono);font-size:13px;outline:none;transition:border-color .2s}
+.login-input:focus{border-color:var(--accent)}
+.login-btn{width:100%;padding:11px;background:var(--accent);border:none;border-radius:2px;color:#000;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;cursor:pointer;transition:background .2s;margin-top:4px}
+.login-btn:hover{background:#00dfff}
+.login-btn:disabled{background:var(--border2);color:var(--text3);cursor:not-allowed}
+.login-error{margin-top:12px;padding:10px 12px;background:rgba(255,68,68,.08);border:1px solid rgba(255,68,68,.3);border-radius:2px;font-family:var(--mono);font-size:10px;color:var(--err);display:none}
+.login-error.show{display:block}
+
 /* ── Header ── */
-header{
-  height:48px;background:var(--s1);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;z-index:100;
-}
+header{height:48px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;z-index:100}
 .logo{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--accent);display:flex;align-items:center;gap:8px}
 .logo-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
@@ -42,21 +55,44 @@ header{
 .hbtn{background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text2);font-family:var(--mono);font-size:10px;padding:5px 12px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
 .hbtn:hover{border-color:var(--accent);color:var(--accent)}
 .hbtn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,200,255,.07)}
+#session-timer{font-family:var(--mono);font-size:9px;color:var(--text3);border:1px solid var(--border);border-radius:2px;padding:4px 9px;transition:all .3s;min-width:42px;text-align:center}
+#session-timer.warn{color:var(--warn);border-color:var(--warn)}
+#session-timer.idle{color:var(--text3);opacity:.5}
+.logout-btn{background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text2);font-family:var(--mono);font-size:10px;padding:5px 10px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+.logout-btn:hover{border-color:var(--err);color:var(--err)}
 
-/* ── Body layout ── */
+/* ── About modal ── */
+.about-btn{background:none;border:1px solid var(--border);border-radius:50%;width:22px;height:22px;color:var(--text3);font-family:var(--mono);font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.about-btn:hover{border-color:var(--accent);color:var(--accent)}
+#modal-about{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:600}
+#modal-about.open{display:flex}
+.about-box{background:var(--s1);border:1px solid var(--border2);border-radius:6px;padding:36px 40px;width:420px;position:relative}
+.about-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;line-height:1;transition:color .2s}
+.about-close:hover{color:var(--text)}
+.about-logo{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.about-logo-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.about-version{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.1em;margin-bottom:24px}
+.about-desc{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:24px}
+.about-divider{height:1px;background:var(--border);margin-bottom:20px}
+.about-author{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.about-avatar{width:44px;height:44px;border-radius:50%;background:var(--s3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent);flex-shrink:0}
+.about-author-info .about-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.about-author-info .about-role{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.08em}
+.about-links{display:flex;flex-direction:column;gap:8px}
+.about-link{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border:1px solid var(--border);border-radius:3px;text-decoration:none;transition:border-color .2s;cursor:pointer}
+.about-link:hover{border-color:var(--accent)}
+.about-link-icon{font-size:14px;flex-shrink:0}
+.about-link-text{font-family:var(--mono);font-size:10px;color:var(--text2)}
+.about-link:hover .about-link-text{color:var(--accent)}
+.about-tech{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap}
+.about-tag{font-family:var(--mono);font-size:9px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--text3)}
+
+/* ── Layout ── */
 .body{display:flex;flex:1;overflow:hidden}
-
-/* ── Sidebar ── */
-aside{
-  width:220px;background:var(--s1);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;
-}
+aside{width:220px;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
 .aside-title{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:16px 16px 8px}
 .cam-list{flex:1;overflow-y:auto;padding:0 8px 8px}
-.cam-item{
-  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:3px;
-  cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:3px;
-}
+.cam-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:3px;cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:3px}
 .cam-item:hover{background:var(--s2)}
 .cam-item.active{background:rgba(0,200,255,.07);border-color:var(--accent2)}
 .cam-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--text3)}
@@ -67,34 +103,18 @@ aside{
 .cam-ip{font-family:var(--mono);font-size:9px;color:var(--text2)}
 .cam-latency{font-family:var(--mono);font-size:9px;color:var(--text3);flex-shrink:0}
 .aside-add{padding:10px 8px;border-top:1px solid var(--border)}
-.btn-add{
-  width:100%;padding:8px;background:none;border:1px dashed var(--border2);border-radius:3px;
-  color:var(--text2);font-family:var(--mono);font-size:10px;cursor:pointer;letter-spacing:.06em;transition:all .2s;
-}
+.btn-add{width:100%;padding:8px;background:none;border:1px dashed var(--border2);border-radius:3px;color:var(--text2);font-family:var(--mono);font-size:10px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
 .btn-add:hover{border-color:var(--accent);color:var(--accent)}
-
-/* ── Main ── */
 main{flex:1;overflow:hidden;display:flex;flex-direction:column}
-
-/* ── Views ── */
 .view{display:none;flex:1;overflow:hidden}
 .view.active{display:flex;flex-direction:column}
 
 /* ── Dashboard ── */
-.dash-grid{
-  flex:1;overflow-y:auto;padding:20px;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-content:start;
-}
-.dash-card{
-  background:var(--s1);border:1px solid var(--border);border-radius:4px;overflow:hidden;
-  cursor:pointer;transition:border-color .2s;
-}
+.dash-grid{flex:1;overflow-y:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-content:start}
+.dash-card{background:var(--s1);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:border-color .2s}
 .dash-card:hover{border-color:var(--accent2)}
 .dash-card.offline{opacity:.7}
-.dash-card-header{
-  padding:10px 14px;background:var(--s2);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:8px;
-}
+.dash-card-header{padding:10px 14px;background:var(--s2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
 .dash-card-name{font-size:12px;font-weight:500;flex:1}
 .dash-card-status{font-family:var(--mono);font-size:9px;letter-spacing:.06em}
 .dash-card-status.online{color:var(--ok)}
@@ -104,26 +124,34 @@ main{flex:1;overflow:hidden;display:flex;flex-direction:column}
 .dash-card-footer{padding:8px 14px;display:flex;gap:12px}
 .dash-stat{font-family:var(--mono);font-size:9px;color:var(--text2)}
 .dash-stat span{color:var(--text)}
-.dash-empty{
-  grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:12px;padding:60px;color:var(--text3);font-family:var(--mono);font-size:11px;
-}
+.dash-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px;color:var(--text3);font-family:var(--mono);font-size:11px}
 
 /* ── Control panel ── */
 .control-wrap{flex:1;overflow-y:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
 .card{background:var(--s1);border:1px solid var(--border);border-radius:4px;overflow:hidden}
 .card-hd{padding:10px 16px;background:var(--s2);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;justify-content:space-between}
 .card-bd{padding:18px}
+.ctrl-header{padding:12px 20px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ctrl-back{background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text2);font-family:var(--mono);font-size:10px;padding:5px 10px;cursor:pointer;transition:all .2s}
+.ctrl-back:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl-camname{font-size:14px;font-weight:500}
+.ctrl-camip{font-family:var(--mono);font-size:10px;color:var(--text2)}
+.ctrl-status{margin-left:auto;font-family:var(--mono);font-size:10px}
+.ctrl-status.online{color:var(--ok)}
+.ctrl-status.offline{color:var(--err)}
+.ctrl-tabs{display:flex;gap:4px;padding:0 20px;background:var(--s1);border-bottom:1px solid var(--border);flex-shrink:0}
+.ctab{padding:10px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.ctab:hover{color:var(--text)}
+.ctab.active{color:var(--accent);border-bottom-color:var(--accent)}
 
-/* PTZ */
+/* ── PTZ ── */
 .ptz-wrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
 .jpad{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px}
 .jbtn{background:var(--s2);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .1s;user-select:none}
 .jbtn:hover{border-color:var(--accent);background:var(--s3)}
-.jbtn:active,.jbtn.pressed{background:rgba(0,200,255,.18)}
+.jbtn:active{background:rgba(0,200,255,.18)}
 .jcenter{color:var(--accent);font-size:10px;font-family:var(--mono);border-color:var(--accent2)}
-.jempty{border:none;background:none;cursor:default}
-.jempty:hover{border:none;background:none}
+.jempty{border:none;background:none;cursor:default;pointer-events:none}
 .zoom-col{display:flex;flex-direction:column;align-items:center;gap:6px}
 .zbtn{width:50px;height:50px;background:var(--s2);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .1s;user-select:none}
 .zbtn:hover{border-color:var(--accent);color:var(--accent)}
@@ -132,15 +160,8 @@ main{flex:1;overflow:hidden;display:flex;flex-direction:column}
 .speed-row label{font-family:var(--mono);font-size:10px;color:var(--text2)}
 input[type=range]{flex:1;accent-color:var(--accent)}
 .sval{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:14px;text-align:right}
-
-/* Presets */
 .preset-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.pbtn{
-  aspect-ratio:1;background:var(--s2);border:1px solid var(--border2);border-radius:3px;
-  color:var(--text2);font-family:var(--mono);font-size:11px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  transition:all .15s;position:relative;
-}
+.pbtn{aspect-ratio:1;background:var(--s2);border:1px solid var(--border2);border-radius:3px;color:var(--text2);font-family:var(--mono);font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all .15s;position:relative}
 .pbtn:hover{border-color:var(--accent);color:var(--accent)}
 .pbtn.set .pnum{color:var(--accent)}
 .pnum{font-size:14px;font-weight:500}
@@ -148,7 +169,7 @@ input[type=range]{flex:1;accent-color:var(--accent)}
 .psave{position:absolute;top:2px;right:3px;font-size:9px;opacity:0;color:var(--text3);transition:opacity .15s;cursor:pointer}
 .pbtn:hover .psave{opacity:1}
 
-/* Image sliders */
+/* ── Image/Net/Sys ── */
 .img-param{margin-bottom:14px}
 .ip-hd{display:flex;justify-content:space-between;margin-bottom:5px}
 .ip-name{font-family:var(--mono);font-size:10px;color:var(--text2)}
@@ -169,47 +190,25 @@ select:focus{border-color:var(--accent)}
 .btn-warn:hover{background:var(--warn);color:#000}
 .btn-err{border-color:var(--err);color:var(--err)}
 .btn-err:hover{background:var(--err);color:#fff}
+.preview-box{background:#000;border-radius:3px;overflow:hidden;position:relative}
+.preview-box img{width:100%;display:block}
+.live-tag{position:absolute;top:8px;left:8px;background:var(--err);color:#fff;font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 6px;border-radius:1px;letter-spacing:.1em}
+.preview-placeholder{width:100%;aspect-ratio:16/9;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--text3);font-family:var(--mono);font-size:10px}
 
-/* Log view */
+/* ── Log ── */
 .log-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;padding:20px;gap:12px}
 .log-toolbar{display:flex;gap:8px;align-items:center;flex-shrink:0}
-.log-filter{font-family:var(--mono);font-size:10px}
 .log-table-wrap{flex:1;overflow-y:auto;background:var(--s1);border:1px solid var(--border);border-radius:4px}
 table{width:100%;border-collapse:collapse}
 th{background:var(--s2);padding:8px 14px;text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);position:sticky;top:0}
 td{padding:7px 14px;font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border)}
 tr:last-child td{border:none}
 tr:hover td{background:var(--s2)}
-.lv-INFO{color:var(--text2)}
-.lv-WARN{color:var(--warn)}
-.lv-ERR{color:var(--err)}
-.lv-DEBUG{color:var(--text3)}
+.lv-INFO{color:var(--text2)}.lv-WARN{color:var(--warn)}.lv-ERR{color:var(--err)}.lv-DEBUG{color:var(--text3)}
 .log-empty{text-align:center;padding:40px;color:var(--text3);font-family:var(--mono);font-size:11px}
 
-/* Control header */
-.ctrl-header{padding:12px 20px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
-.ctrl-back{background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text2);font-family:var(--mono);font-size:10px;padding:5px 10px;cursor:pointer;transition:all .2s}
-.ctrl-back:hover{border-color:var(--accent);color:var(--accent)}
-.ctrl-camname{font-size:14px;font-weight:500}
-.ctrl-camip{font-family:var(--mono);font-size:10px;color:var(--text2)}
-.ctrl-status{margin-left:auto;font-family:var(--mono);font-size:10px}
-.ctrl-status.online{color:var(--ok)}
-.ctrl-status.offline{color:var(--err)}
-.ctrl-tabs{display:flex;gap:4px;padding:0 20px;background:var(--s1);border-bottom:1px solid var(--border);flex-shrink:0}
-.ctab{padding:10px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
-.ctab:hover{color:var(--text)}
-.ctab.active{color:var(--accent);border-bottom-color:var(--accent)}
-.ctab-panel{display:none}
-.ctab-panel.active{display:block}
-
-/* Preview */
-.preview-box{background:#000;border-radius:3px;overflow:hidden;position:relative}
-.preview-box img{width:100%;display:block}
-.preview-box .live-tag{position:absolute;top:8px;left:8px;background:var(--err);color:#fff;font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 6px;border-radius:1px;letter-spacing:.1em}
-.preview-placeholder{width:100%;aspect-ratio:16/9;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--text3);font-family:var(--mono);font-size:10px}
-
-/* Modal */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:500;display:none}
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:500}
 .modal-overlay.open{display:flex}
 .modal{background:var(--s1);border:1px solid var(--border2);border-radius:4px;padding:28px;width:380px}
 .modal-title{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
@@ -219,7 +218,7 @@ tr:hover td{background:var(--s2)}
 .modal-field input:focus{border-color:var(--accent)}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
 
-/* Toast */
+/* ── Toast ── */
 #toast{position:fixed;bottom:20px;right:20px;background:var(--s1);border:1px solid var(--border2);border-left:3px solid var(--accent);padding:10px 16px;border-radius:3px;font-family:var(--mono);font-size:11px;opacity:0;transform:translateY(6px);transition:all .25s;pointer-events:none;z-index:1000;max-width:300px}
 #toast.show{opacity:1;transform:translateY(0)}
 #toast.err{border-left-color:var(--err)}
@@ -228,100 +227,190 @@ tr:hover td{background:var(--s2)}
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
-.flex{display:flex}.gap8{gap:8px}.gap12{gap:12px}.flex1{flex:1}.mt8{margin-top:8px}.mt12{margin-top:12px}.mb12{margin-bottom:12px}
+.flex{display:flex}.gap8{gap:8px}.mt8{margin-top:8px}.mt12{margin-top:12px}.flex1{flex:1}
+
+/* ── About modal ── */
+#modal-about{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:600}
+#modal-about.open{display:flex}
+.about-box{background:var(--s1);border:1px solid var(--border2);border-radius:6px;padding:32px 36px;width:420px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.about-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;line-height:1;transition:color .2s;padding:4px 8px}
+.about-close:hover{color:var(--text)}
+.about-logo{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.about-logo-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex-shrink:0}
+.about-version{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.08em;margin-bottom:20px}
+.about-desc{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:20px}
+.about-divider{height:1px;background:var(--border);margin-bottom:18px}
+.about-author{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.about-avatar{width:44px;height:44px;border-radius:50%;background:var(--s3);border:2px solid var(--accent2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--accent);flex-shrink:0}
+.about-author-info .about-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.about-author-info .about-role{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.06em;line-height:1.5}
+.about-links{display:flex;flex-direction:column;gap:8px}
+.about-link{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--s2);border:1px solid var(--border);border-radius:3px;text-decoration:none;transition:border-color .2s}
+.about-link:hover{border-color:var(--accent)}
+.about-link-icon{font-size:14px;flex-shrink:0;width:20px;text-align:center}
+.about-link-text{font-family:var(--mono);font-size:10px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.about-link:hover .about-link-text{color:var(--accent)}
+.about-tech{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:5px;flex-wrap:wrap}
+.about-tag{font-family:var(--mono);font-size:9px;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--text3)}
 </style>
 </head>
 <body>
 
-<!-- ── Header ── -->
-<header>
-  <div class="logo"><div class="logo-dot"></div>SONY IPELA</div>
-  <div class="logo-sub">Multi-Camera Monitor · SNC-RZ25P</div>
-  <div class="hspacer"></div>
-  <button class="hbtn active" onclick="showView('dashboard',this)">Dashboard</button>
-  <button class="hbtn" onclick="showView('log',this)">Log de eventos</button>
-</header>
-
-<div class="body">
-
-<!-- ── Sidebar ── -->
-<aside>
-  <div class="aside-title">Camaras</div>
-  <div class="cam-list" id="cam-list"></div>
-  <div class="aside-add">
-    <button class="btn-add" onclick="openAddModal()">+ Añadir camara</button>
-  </div>
-</aside>
-
-<!-- ── Main ── -->
-<main>
-
-  <!-- Dashboard -->
-  <div class="view active" id="view-dashboard">
-    <div class="dash-grid" id="dash-grid">
-      <div class="dash-empty" id="dash-empty">
-        <div style="font-size:28px;opacity:.3">📷</div>
-        <div>No hay camaras configuradas</div>
-        <div style="color:var(--text3);font-size:10px">Usa "Añadir camara" en el panel izquierdo</div>
-      </div>
+<!-- Login -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo"><div class="login-dot"></div>SONY IPELA</div>
+    <div class="login-sub">Multi-Camera Monitor &middot; Acceso seguro</div>
+    <div class="login-field">
+      <label>Contrasena de acceso</label>
+      <input class="login-input" type="password" id="login-pass" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"
+        onkeydown="if(event.key==='Enter') doLogin()">
     </div>
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Iniciar sesion</button>
+    <div class="login-error" id="login-error"></div>
   </div>
-
-  <!-- Control panel -->
-  <div class="view" id="view-control">
-    <div class="ctrl-header">
-      <button class="ctrl-back" onclick="showView('dashboard',null)">← Volver</button>
-      <div>
-        <div class="ctrl-camname" id="ctrl-camname">—</div>
-        <div class="ctrl-camip" id="ctrl-camip">—</div>
-      </div>
-      <div class="ctrl-status offline" id="ctrl-status">OFFLINE</div>
-      <button class="btn btn-sm btn-err" onclick="deleteCurrentCam()">Eliminar</button>
-    </div>
-    <div class="ctrl-tabs">
-      <div class="ctab active" onclick="switchCtab('ptz',this)">PTZ</div>
-      <div class="ctab" onclick="switchCtab('image',this)">Imagen</div>
-      <div class="ctab" onclick="switchCtab('network',this)">Red</div>
-      <div class="ctab" onclick="switchCtab('system',this)">Sistema</div>
-    </div>
-    <div class="control-wrap" id="ctrl-content"></div>
-  </div>
-
-  <!-- Log -->
-  <div class="view" id="view-log">
-    <div class="log-wrap">
-      <div class="log-toolbar">
-        <select class="log-filter" id="log-filter" onchange="renderLog()">
-          <option value="">Todos los niveles</option>
-          <option value="INFO">INFO</option>
-          <option value="WARN">WARN</option>
-          <option value="ERR">ERR</option>
-        </select>
-        <input type="text" class="net-input" style="width:180px;margin-top:0" id="log-search" placeholder="Buscar..." oninput="renderLog()">
-        <button class="btn btn-sm" onclick="loadLog()">↻ Actualizar</button>
-        <div class="flex1"></div>
-        <div id="log-count" style="font-family:var(--mono);font-size:10px;color:var(--text3)"></div>
-      </div>
-      <div class="log-table-wrap">
-        <table>
-          <thead><tr><th>Hora</th><th>Nivel</th><th>Camara</th><th>Mensaje</th></tr></thead>
-          <tbody id="log-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-</main>
 </div>
 
-<!-- ── Add Camera Modal ── -->
+<!-- Header -->
+<header>
+  <div class="logo"><div class="logo-dot"></div>SONY IPELA</div>
+  <div class="logo-sub">Multi-Camera Monitor &middot; SNC-RZ25P</div>
+  <div class="hspacer"></div>
+  <div id="session-timer" title="Tiempo de inactividad restante"></div>
+  <button class="hbtn active" onclick="showView('dashboard',this)">Dashboard</button>
+  <button class="hbtn" onclick="showView('log',this)">Log de eventos</button>
+  <button class="hbtn" onclick="document.getElementById('modal-about').classList.add('open')">?</button>
+  <button class="logout-btn" onclick="doLogout()">Salir</button>
+</header>
+
+<!-- About modal -->
+<div id="modal-about" onclick="if(event.target===this)document.getElementById('modal-about').classList.remove('open')">
+  <div class="about-box">
+    <button class="about-close" onclick="document.getElementById('modal-about').classList.remove('open')">&#x2715;</button>
+    <div class="about-logo"><div class="about-logo-dot"></div>SONY IPELA</div>
+    <div class="about-version">Multi-Camera Monitor &nbsp;&middot;&nbsp; v3.0.0 &nbsp;&middot;&nbsp; SNC-RZ25P</div>
+    <div class="about-desc">
+      Panel de administraci&oacute;n moderno para c&aacute;maras Sony SNC-RZ25P.
+      Reemplaza la interfaz ActiveX/IE original con soporte completo para PTZ,
+      configuraci&oacute;n de imagen, red, FTP, alarmas, backup y m&aacute;s,
+      accesible desde cualquier navegador actual.
+    </div>
+    <div class="about-divider"></div>
+    <div class="about-author">
+      <div class="about-avatar">DA</div>
+      <div class="about-author-info">
+        <div class="about-name">David Alberto Cruz Barranco</div>
+        <div class="about-role">IT / Systems Administration &nbsp;&middot;&nbsp; Network Infrastructure</div>
+      </div>
+    </div>
+    <div class="about-links">
+      <a class="about-link" href="https://www.linkedin.com/in/david-alberto-cruz-barranco-56b2a53b0/" target="_blank" rel="noopener">
+        <span class="about-link-icon" style="color:#0a66c2;font-family:var(--mono);font-weight:600;font-size:13px">in</span>
+        <span class="about-link-text">linkedin.com/in/david-alberto-cruz-barranco-56b2a53b0</span>
+      </a>
+      <a class="about-link" href="https://github.com/DavidACB02" target="_blank" rel="noopener">
+        <span class="about-link-icon">&lt;/&gt;</span>
+        <span class="about-link-text">github.com/DavidACB02</span>
+      </a>
+    </div>
+    <div class="about-tech">
+      <span class="about-tag">Node.js</span>
+      <span class="about-tag">Express</span>
+      <span class="about-tag">AES-256-GCM</span>
+      <span class="about-tag">Sony CGI API</span>
+      <span class="about-tag">PTZ</span>
+      <span class="about-tag">FTP Client</span>
+      <span class="about-tag">Watchdog</span>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <!-- Sidebar -->
+  <aside>
+    <div class="aside-title">Camaras</div>
+    <div class="cam-list" id="cam-list"></div>
+    <div class="aside-add">
+      <button class="btn-add" onclick="openAddModal()">+ Añadir camara</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main>
+    <!-- Dashboard -->
+    <div class="view active" id="view-dashboard">
+      <div class="dash-grid" id="dash-grid">
+        <div class="dash-empty" id="dash-empty">
+          <div style="font-size:28px;opacity:.3">&#x1F4F7;</div>
+          <div>No hay camaras configuradas</div>
+          <div style="color:var(--text3);font-size:10px">Usa "Añadir camara" en el panel izquierdo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control -->
+    <div class="view" id="view-control">
+      <div class="ctrl-header">
+        <button class="ctrl-back" onclick="showView('dashboard',null)">&#x2190; Volver</button>
+        <div>
+          <div class="ctrl-camname" id="ctrl-camname">&#x2014;</div>
+          <div class="ctrl-camip" id="ctrl-camip">&#x2014;</div>
+        </div>
+        <div class="ctrl-status offline" id="ctrl-status">OFFLINE</div>
+        <button class="btn btn-sm btn-err" onclick="deleteCurrentCam()">Eliminar</button>
+      </div>
+      <div class="ctrl-tabs" style="flex-wrap:wrap">
+        <div class="ctab active" onclick="switchCtab('ptz',this)">PTZ</div>
+        <div class="ctab" onclick="switchCtab('image',this)">Imagen</div>
+        <div class="ctab" onclick="switchCtab('network',this)">Red</div>
+        <div class="ctab" onclick="switchCtab('ftp',this)">FTP</div>
+        <div class="ctab" onclick="switchCtab('smtp',this)">SMTP</div>
+        <div class="ctab" onclick="switchCtab('alarmas',this)">Alarmas</div>
+        <div class="ctab" onclick="switchCtab('triggers',this)">Triggers</div>
+        <div class="ctab" onclick="switchCtab('schedule',this)">Horarios</div>
+        <div class="ctab" onclick="switchCtab('users',this)">Usuarios</div>
+        <div class="ctab" onclick="switchCtab('security',this)">Seguridad</div>
+        <div class="ctab" onclick="switchCtab('advanced',this)">Avanzado</div>
+        <div class="ctab" onclick="switchCtab('backup',this)">Backup</div>
+        <div class="ctab" onclick="switchCtab('system',this)">Sistema</div>
+      </div>
+      <div class="control-wrap" id="ctrl-content"></div>
+    </div>
+
+    <!-- Log -->
+    <div class="view" id="view-log">
+      <div class="log-wrap">
+        <div class="log-toolbar">
+          <select style="width:auto" id="log-filter" onchange="renderLog()">
+            <option value="">Todos</option>
+            <option value="INFO">INFO</option>
+            <option value="WARN">WARN</option>
+            <option value="ERR">ERR</option>
+          </select>
+          <input type="text" class="net-input" style="width:180px;margin-top:0" id="log-search" placeholder="Buscar..." oninput="renderLog()">
+          <button class="btn btn-sm" onclick="loadLog()">&#x21BB; Actualizar</button>
+          <div class="flex1"></div>
+          <div id="log-count" style="font-family:var(--mono);font-size:10px;color:var(--text3)"></div>
+        </div>
+        <div class="log-table-wrap">
+          <table>
+            <thead><tr><th>Hora</th><th>Nivel</th><th>Camara</th><th>Mensaje</th></tr></thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal añadir/editar camara -->
 <div class="modal-overlay" id="modal-add">
   <div class="modal">
     <div class="modal-title" id="modal-title">Añadir camara</div>
-    <div class="modal-field"><label>Nombre</label><input type="text" id="m-name" placeholder="Cámara Entrada"></div>
+    <div class="modal-field"><label>Nombre</label><input type="text" id="m-name" placeholder="Camara Entrada"></div>
     <div class="modal-field"><label>IP</label><input type="text" id="m-ip" placeholder="192.168.1.100"></div>
     <div class="modal-field"><label>Usuario</label><input type="text" id="m-user" value="admin"></div>
-    <div class="modal-field"><label>Contraseña</label><input type="password" id="m-pass" placeholder="••••••••"></div>
+    <div class="modal-field"><label>Contrasena</label><input type="password" id="m-pass" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"></div>
     <div class="modal-actions">
       <button class="btn" onclick="closeModal()">Cancelar</button>
       <button class="btn btn-primary" onclick="saveCamera()">Guardar</button>
@@ -332,491 +421,1613 @@ tr:hover td{background:var(--s2)}
 <div id="toast"></div>
 
 <script>
-// ── State ─────────────────────────────────────────────────────────────────────
-let TOKEN = null;
-let cameras = {};
-let camStatus = {};
-let currentCamId = null;
-let presets = {};           // { camId: { slot: {name} } }
-let moveInterval = null;
-let snapshotTimers = {};
-let editingCamId = null;
-let logData = [];
+// ── Auth & session ────────────────────────────────────────────────────────────
+var TOKEN        = null;
+var sessionExpAt = null;
+var sessionTick  = null;
+var lastActivity = Date.now();
+var SESSION_TIMEOUT = 30 * 60 * 1000;
+var IDLE_WARN       = 5  * 60 * 1000;  // warn when <5min left
 
-// ── Init ──────────────────────────────────────────────────────────────────────
-async function init() {
-  try {
-    const r = await fetch('/api/session');
-    const d = await r.json();
-    if (!d.ok) throw new Error(d.error);
-    TOKEN = d.token;
-    await loadCameras();
-    setInterval(refreshStatus, 10000);
-    setInterval(loadLog, 30000);
-    loadLog();
-  } catch(e) {
-    toast('Error de sesion: ' + e.message, 'err');
-  }
+// Detect user activity - reset lastActivity on any interaction
+['mousemove','mousedown','keydown','touchstart','scroll','click'].forEach(function(ev) {
+  document.addEventListener(ev, function() { lastActivity = Date.now(); }, { passive: true });
+});
+
+// ── Login ─────────────────────────────────────────────────────────────────────
+function doLogin() {
+  var pass  = document.getElementById('login-pass').value;
+  var btn   = document.getElementById('login-btn');
+  var errEl = document.getElementById('login-error');
+  if (!pass) return;
+  btn.disabled    = true;
+  btn.textContent = 'Verificando...';
+  errEl.classList.remove('show');
+
+  fetch('/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: pass })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    if (d.ok) {
+      TOKEN           = d.token;
+      SESSION_TIMEOUT = d.sessionTimeout;
+      sessionExpAt    = d.expiresAt;
+      lastActivity    = Date.now();
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('login-pass').value = '';
+      startSessionTick();
+      initApp();
+    } else {
+      errEl.textContent = d.error;
+      errEl.classList.add('show');
+      document.getElementById('login-pass').value = '';
+      document.getElementById('login-pass').focus();
+    }
+    btn.disabled    = false;
+    btn.textContent = 'Iniciar sesion';
+  })
+  .catch(function() {
+    errEl.textContent = 'Error de conexion con el servidor.';
+    errEl.classList.add('show');
+    btn.disabled    = false;
+    btn.textContent = 'Iniciar sesion';
+  });
+}
+
+function doLogout() {
+  if (!confirm('Cerrar sesion?')) return;
+  fetch('/auth/logout', { method: 'POST', headers: { 'x-session-token': TOKEN } }).catch(function(){});
+  expireSession();
+}
+
+function expireSession() {
+  TOKEN = null;
+  clearInterval(sessionTick);
+  stopAllSnapshots();
+  var el = document.getElementById('session-timer');
+  el.textContent = '';
+  el.className   = '';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('login-pass').focus();
+}
+
+// ── Session idle timer ────────────────────────────────────────────────────────
+// The timer counts DOWN from the last activity, not from login.
+// Any mouse/key/scroll event resets lastActivity.
+// If idle > SESSION_TIMEOUT → auto logout.
+function startSessionTick() {
+  clearInterval(sessionTick);
+  sessionTick = setInterval(function() {
+    var idle      = Date.now() - lastActivity;
+    var remaining = SESSION_TIMEOUT - idle;
+    var el        = document.getElementById('session-timer');
+
+    if (remaining <= 0) {
+      clearInterval(sessionTick);
+      el.textContent = '';
+      toast('Sesion cerrada por inactividad.', 'warn');
+      setTimeout(expireSession, 1500);
+      return;
+    }
+
+    var mins = Math.floor(remaining / 60000);
+    var secs = Math.floor((remaining % 60000) / 1000);
+    el.textContent = mins + ':' + (secs < 10 ? '0' : '') + secs;
+
+    // Style: warn if <5min, idle hint if >25min remaining (barely moving)
+    if (remaining < IDLE_WARN) {
+      el.className = 'warn';
+    } else if (idle < 10000) {
+      // User was recently active — accent color briefly
+      el.className = '';
+    } else {
+      el.className = 'idle';
+    }
+
+    // Renew server session every 2 minutes while active
+    if (idle < 60000 && (Math.floor(idle / 1000) % 120 === 0)) {
+      fetch('/auth/status', { headers: { 'x-session-token': TOKEN } })
+        .then(function(r) { return r.json(); })
+        .then(function(d) { if (!d.ok) { toast('Sesion expirada en el servidor.', 'err'); setTimeout(expireSession, 1500); } })
+        .catch(function(){});
+    }
+  }, 1000);
 }
 
 // ── API ───────────────────────────────────────────────────────────────────────
-async function api(method, path, body) {
-  const opts = { method, headers: { 'Content-Type': 'application/json', 'x-session-token': TOKEN } };
+function apiCall(method, path, body) {
+  var opts = { method: method, headers: { 'Content-Type': 'application/json', 'x-session-token': TOKEN } };
   if (body) opts.body = JSON.stringify(body);
-  const r = await fetch('/api' + path, opts);
-  return r.json();
+  return fetch('/api' + path, opts)
+    .then(function(r) {
+      return r.json().then(function(d) {
+        if (r.status === 401 && d.code === 'SESSION_EXPIRED') {
+          toast('Sesion expirada.', 'err');
+          setTimeout(expireSession, 1500);
+        }
+        return d;
+      });
+    });
 }
-const GET  = p => api('GET',  p);
-const POST = (p,b) => api('POST', p, b);
-const PUT  = (p,b) => api('PUT',  p, b);
-const DEL  = p => api('DELETE', p);
+function GET(p)    { return apiCall('GET',    p, null); }
+function POST(p,b) { return apiCall('POST',   p, b); }
+function PUT(p,b)  { return apiCall('PUT',    p, b); }
+function DEL(p)    { return apiCall('DELETE', p, null); }
 
 // ── Toast ─────────────────────────────────────────────────────────────────────
-let _tt;
-function toast(msg, type='ok') {
-  const el = document.getElementById('toast');
+var _tt;
+function toast(msg, type) {
+  var el = document.getElementById('toast');
   el.textContent = msg;
-  el.className = 'show ' + (type === 'err' ? 'err' : type === 'warn' ? 'warn' : '');
+  el.className = 'show' + (type === 'err' ? ' err' : type === 'warn' ? ' warn' : '');
   clearTimeout(_tt);
-  _tt = setTimeout(() => el.className = '', 3000);
+  _tt = setTimeout(function() { el.className = ''; }, 3500);
+}
+
+// ── App state ─────────────────────────────────────────────────────────────────
+var cameras = {}, camStatus = {}, currentCamId = null;
+var presets = {}, moveInterval = null, snapshotTimers = {};
+var editingCamId = null, logData = [];
+
+function initApp() {
+  loadCameras();
+  setInterval(refreshStatus, 10000);
+  setInterval(loadLog, 30000);
+  loadLog();
 }
 
 // ── Views ─────────────────────────────────────────────────────────────────────
 function showView(id, btn) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
   document.getElementById('view-' + id).classList.add('active');
-  document.querySelectorAll('.hbtn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.hbtn').forEach(function(b) { b.classList.remove('active'); });
   if (btn) btn.classList.add('active');
   if (id === 'log') loadLog();
 }
 
 // ── Cameras ───────────────────────────────────────────────────────────────────
-async function loadCameras() {
-  const r = await GET('/cameras');
-  if (!r.ok) return;
-  cameras = {};
-  r.cameras.forEach(c => { cameras[c.id] = c; camStatus[c.id] = c.status; });
-  renderSidebar();
-  renderDashboard();
+function loadCameras() {
+  return GET('/cameras').then(function(r) {
+    if (!r.ok) return;
+    cameras = {};
+    r.cameras.forEach(function(c) { cameras[c.id] = c; camStatus[c.id] = c.status; });
+    renderSidebar();
+    renderDashboard();
+  });
 }
 
-async function refreshStatus() {
-  const r = await GET('/status');
-  if (!r.ok) return;
-  camStatus = r.status;
-  renderSidebar();
-  renderDashboardStatus();
-  if (currentCamId) updateCtrlStatus();
+function refreshStatus() {
+  GET('/status').then(function(r) {
+    if (!r.ok) return;
+    camStatus = r.status;
+    renderSidebar();
+    renderDashboardStatus();
+    if (currentCamId) updateCtrlStatus();
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function timeAgo(iso) {
+  var sec = Math.floor((Date.now() - new Date(iso)) / 1000);
+  if (sec < 60)   return 'hace ' + sec + 's';
+  if (sec < 3600) return 'hace ' + Math.floor(sec/60) + 'm';
+  return 'hace ' + Math.floor(sec/3600) + 'h';
 }
 
 function renderSidebar() {
-  const list = document.getElementById('cam-list');
-  const cams = Object.values(cameras);
-  list.innerHTML = cams.length === 0
-    ? '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--text3)">Sin camaras</div>'
-    : cams.map(c => {
-        const s = camStatus[c.id] || {};
-        const on = s.online;
-        const active = currentCamId === c.id ? 'active' : '';
-        return `<div class="cam-item ${active}" onclick="openControl('${c.id}')">
-          <div class="cam-dot ${on?'online':'offline'}"></div>
-          <div class="cam-info">
-            <div class="cam-name">${esc(c.name)}</div>
-            <div class="cam-ip">${esc(c.ip)}</div>
-          </div>
-          <div class="cam-latency">${s.latency ? s.latency+'ms' : ''}</div>
-        </div>`;
-      }).join('');
+  var list = document.getElementById('cam-list');
+  var cams = Object.values(cameras);
+  if (!cams.length) {
+    list.innerHTML = '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--text3)">Sin camaras</div>';
+    return;
+  }
+  list.innerHTML = cams.map(function(c) {
+    var s  = camStatus[c.id] || {};
+    var on = s.online;
+    return '<div class="cam-item ' + (currentCamId === c.id ? 'active' : '') + '" onclick="openControl(\'' + c.id + '\')">'
+      + '<div class="cam-dot ' + (on ? 'online' : 'offline') + '"></div>'
+      + '<div class="cam-info"><div class="cam-name">' + esc(c.name) + '</div><div class="cam-ip">' + esc(c.ip) + '</div></div>'
+      + '<div class="cam-latency">' + (s.latency ? s.latency + 'ms' : '') + '</div></div>';
+  }).join('');
 }
 
 function renderDashboard() {
-  const grid = document.getElementById('dash-grid');
-  const empty = document.getElementById('dash-empty');
-  const cams = Object.values(cameras);
-  if (cams.length === 0) { empty.style.display = ''; return; }
-  empty.style.display = 'none';
+  var grid  = document.getElementById('dash-grid');
+  var empty = document.getElementById('dash-empty');
+  var cams  = Object.values(cameras);
+  empty.style.display = cams.length ? 'none' : '';
+  if (!cams.length) return;
 
-  // Keep existing cards, add/remove as needed
-  const existing = new Set([...grid.querySelectorAll('.dash-card')].map(el => el.dataset.id));
-  const current  = new Set(cams.map(c => c.id));
+  var existing = new Set(Array.from(grid.querySelectorAll('.dash-card')).map(function(el) { return el.dataset.id; }));
+  var current  = new Set(cams.map(function(c) { return c.id; }));
 
-  // Remove deleted
-  existing.forEach(id => { if (!current.has(id)) grid.querySelector(`[data-id="${id}"]`)?.remove(); });
-
-  // Add new
-  cams.forEach(c => {
-    if (!existing.has(c.id)) {
-      const div = document.createElement('div');
-      div.className = 'dash-card';
-      div.dataset.id = c.id;
-      div.onclick = () => openControl(c.id);
-      div.innerHTML = `
-        <div class="dash-card-header">
-          <div class="cam-dot offline" id="dd-dot-${c.id}"></div>
-          <div class="dash-card-name">${esc(c.name)}</div>
-          <div class="dash-card-status offline" id="dd-status-${c.id}">OFFLINE</div>
-        </div>
-        <div id="dd-thumb-wrap-${c.id}" class="dash-thumb-placeholder">Sin señal</div>
-        <div class="dash-card-footer">
-          <div class="dash-stat">IP <span>${esc(c.ip)}</span></div>
-          <div class="dash-stat" id="dd-latency-${c.id}"></div>
-          <div class="dash-stat" id="dd-seen-${c.id}"></div>
-        </div>`;
-      grid.appendChild(div);
-      scheduleThumb(c.id);
-    }
+  existing.forEach(function(id) {
+    if (!current.has(id)) { var el = grid.querySelector('[data-id="' + id + '"]'); if (el) el.remove(); }
   });
 
+  cams.forEach(function(c) {
+    if (existing.has(c.id)) return;
+    var div = document.createElement('div');
+    div.className  = 'dash-card';
+    div.dataset.id = c.id;
+    div.onclick    = function() { openControl(c.id); };
+    div.innerHTML  =
+      '<div class="dash-card-header">'
+      + '<div class="cam-dot offline" id="dd-dot-' + c.id + '"></div>'
+      + '<div class="dash-card-name">' + esc(c.name) + '</div>'
+      + '<div class="dash-card-status offline" id="dd-st-' + c.id + '">OFFLINE</div></div>'
+      + '<div id="dd-thumb-' + c.id + '" class="dash-thumb-placeholder">Sin senal</div>'
+      + '<div class="dash-card-footer">'
+      + '<div class="dash-stat">IP <span>' + esc(c.ip) + '</span></div>'
+      + '<div class="dash-stat" id="dd-lat-' + c.id + '"></div>'
+      + '<div class="dash-stat" id="dd-seen-' + c.id + '"></div></div>';
+    grid.appendChild(div);
+    scheduleThumb(c.id);
+  });
   renderDashboardStatus();
 }
 
 function renderDashboardStatus() {
-  Object.values(cameras).forEach(c => {
-    const s = camStatus[c.id] || {};
-    const on = s.online;
-    const dot = document.getElementById('dd-dot-' + c.id);
-    const st  = document.getElementById('dd-status-' + c.id);
-    const lat = document.getElementById('dd-latency-' + c.id);
-    const seen= document.getElementById('dd-seen-' + c.id);
-    const card= document.querySelector(`.dash-card[data-id="${c.id}"]`);
+  Object.values(cameras).forEach(function(c) {
+    var s    = camStatus[c.id] || {};
+    var on   = s.online;
+    var dot  = document.getElementById('dd-dot-'  + c.id);
+    var st   = document.getElementById('dd-st-'   + c.id);
+    var lat  = document.getElementById('dd-lat-'  + c.id);
+    var seen = document.getElementById('dd-seen-' + c.id);
+    var card = document.querySelector('.dash-card[data-id="' + c.id + '"]');
     if (!dot) return;
     dot.className  = 'cam-dot ' + (on ? 'online' : 'offline');
     st.className   = 'dash-card-status ' + (on ? 'online' : 'offline');
     st.textContent = on ? 'ONLINE' : 'OFFLINE';
-    lat.innerHTML  = on && s.latency ? `Latencia <span>${s.latency}ms</span>` : '';
-    seen.innerHTML = s.lastSeen ? `Visto <span>${timeAgo(s.lastSeen)}</span>` : '';
+    lat.innerHTML  = on && s.latency ? 'Latencia <span>' + s.latency + 'ms</span>' : '';
+    seen.innerHTML = s.lastSeen ? 'Visto <span>' + timeAgo(s.lastSeen) + '</span>' : '';
     card.className = 'dash-card' + (on ? '' : ' offline');
   });
 }
 
 function scheduleThumb(camId) {
   clearInterval(snapshotTimers[camId]);
-  const refresh = () => {
-    const wrap = document.getElementById('dd-thumb-wrap-' + camId);
+  function refresh() {
+    var wrap = document.getElementById('dd-thumb-' + camId);
     if (!wrap) { clearInterval(snapshotTimers[camId]); return; }
-    const s = camStatus[camId] || {};
-    if (!s.online) return;
-    const img = new Image();
+    if (!(camStatus[camId] || {}).online) return;
+    var img = new Image();
     img.className = 'dash-thumb';
-    img.src = `/api/${camId}/snapshot?t=${Date.now()}`;
-    img.onload = () => { wrap.className = 'preview-box'; wrap.innerHTML = ''; wrap.appendChild(img); };
-  };
+    img.src = '/api/' + camId + '/snapshot?t=' + Date.now();
+    img.onload = function() { wrap.className = 'preview-box'; wrap.innerHTML = ''; wrap.appendChild(img); };
+  }
   refresh();
   snapshotTimers[camId] = setInterval(refresh, 8000);
 }
 
-// ── Control panel ─────────────────────────────────────────────────────────────
+function stopAllSnapshots() {
+  Object.values(snapshotTimers).forEach(clearInterval);
+}
+
+// ── Control ───────────────────────────────────────────────────────────────────
 function openControl(camId) {
   currentCamId = camId;
-  const c = cameras[camId];
+  ftpSelectedPresets = new Set();  // reset FTP selection per camera
+  var c = cameras[camId];
   document.getElementById('ctrl-camname').textContent = c.name;
   document.getElementById('ctrl-camip').textContent   = c.ip;
   updateCtrlStatus();
+  document.querySelectorAll('.ctab').forEach(function(t, i) { t.classList.toggle('active', i === 0); });
   renderCtrlContent('ptz');
-  // Reset tabs
-  document.querySelectorAll('.ctab').forEach((t,i) => t.classList.toggle('active', i===0));
   showView('control', null);
-  // highlight sidebar
   renderSidebar();
 }
 
 function updateCtrlStatus() {
-  const s = camStatus[currentCamId] || {};
-  const el = document.getElementById('ctrl-status');
+  var s  = camStatus[currentCamId] || {};
+  var el = document.getElementById('ctrl-status');
   if (!el) return;
-  el.textContent = s.online ? `ONLINE · ${s.latency||0}ms` : 'OFFLINE';
-  el.className = 'ctrl-status ' + (s.online ? 'online' : 'offline');
+  el.textContent = s.online ? 'ONLINE ' + (s.latency || 0) + 'ms' : 'OFFLINE';
+  el.className   = 'ctrl-status ' + (s.online ? 'online' : 'offline');
 }
 
 function switchCtab(tab, el) {
-  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ctab').forEach(function(t) { t.classList.remove('active'); });
   el.classList.add('active');
   renderCtrlContent(tab);
 }
 
+function imgSlider(label, param, min, max, def) {
+  var id = 'sl-' + param;
+  return '<div class="img-param"><div class="ip-hd"><span class="ip-name">' + label + '</span>'
+    + '<span class="ip-val" id="v-' + id + '">' + def + '</span></div>'
+    + '<input type="range" class="islider" id="' + id + '" min="' + min + '" max="' + max + '" value="' + def + '"'
+    + ' oninput="document.getElementById(\'v-' + id + '\').textContent=this.value"'
+    + ' onchange="imgSet(\'' + param + '\',this.value)"></div>';
+}
+
 function renderCtrlContent(tab) {
-  const c = cameras[currentCamId];
-  const wrap = document.getElementById('ctrl-content');
-
+  var c    = cameras[currentCamId];
+  var wrap = document.getElementById('ctrl-content');
   if (tab === 'ptz') {
-    const ps = presets[currentCamId] || {};
-    wrap.innerHTML = `
-      <div class="card">
-        <div class="card-hd">Joystick Pan / Tilt / Zoom</div>
-        <div class="card-bd">
-          <div class="ptz-wrap">
-            <div>
-              <div class="jpad">
-                <div class="jbtn jempty"></div>
-                <div class="jbtn" id="jup"    onmousedown="mv(0,1,0)"  onmouseup="ms()" onmouseleave="ms()">▲</div>
-                <div class="jbtn jempty"></div>
-                <div class="jbtn" id="jleft"  onmousedown="mv(-1,0,0)" onmouseup="ms()" onmouseleave="ms()">◀</div>
-                <div class="jbtn jcenter"     onclick="ptzHome()">⌖<br><span style="font-size:8px">HOME</span></div>
-                <div class="jbtn" id="jright" onmousedown="mv(1,0,0)"  onmouseup="ms()" onmouseleave="ms()">▶</div>
-                <div class="jbtn jempty"></div>
-                <div class="jbtn" id="jdown"  onmousedown="mv(0,-1,0)" onmouseup="ms()" onmouseleave="ms()">▼</div>
-                <div class="jbtn jempty"></div>
-              </div>
-              <div class="speed-row">
-                <label>Velocidad</label>
-                <input type="range" id="ptz-speed" min="1" max="7" value="3"
-                  oninput="document.getElementById('spv').textContent=this.value">
-                <span class="sval" id="spv">3</span>
-              </div>
-            </div>
-            <div class="zoom-col">
-              <div class="zbtn" onmousedown="mv(0,0,1)" onmouseup="ms()" onmouseleave="ms()">+</div>
-              <div class="zlabel">ZOOM</div>
-              <div class="zbtn" onmousedown="mv(0,0,-1)" onmouseup="ms()" onmouseleave="ms()">−</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    var ps = presets[currentCamId] || {};
+    var presetHTML = '';
+    for (var i = 1; i <= 12; i++) {
+      var p = ps[i];
+      presetHTML += '<div class="pbtn ' + (p ? 'set' : '') + '" onclick="ptzRecall(' + i + ')">'
+        + '<span class="pnum">' + i + '</span>'
+        + '<span class="pname">' + (p ? esc(p.name) : '&mdash;') + '</span>'
+        + '<span class="psave" onclick="ptzSave(event,' + i + ')">&#x2295;</span></div>';
+    }
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Joystick Pan / Tilt / Zoom</div><div class="card-bd">'
+      + '<div class="ptz-wrap"><div>'
+      + '<div class="jpad">'
+      + '<div class="jbtn jempty"></div>'
+      + '<div class="jbtn" onmousedown="mv(0,1,0)" onmouseup="ms()" onmouseleave="ms()">&#x25B2;</div>'
+      + '<div class="jbtn jempty"></div>'
+      + '<div class="jbtn" onmousedown="mv(-1,0,0)" onmouseup="ms()" onmouseleave="ms()">&#x25C4;</div>'
+      + '<div class="jbtn jcenter" onclick="ptzHome()">&#x2316;<br><span style="font-size:8px">HOME</span></div>'
+      + '<div class="jbtn" onmousedown="mv(1,0,0)" onmouseup="ms()" onmouseleave="ms()">&#x25BA;</div>'
+      + '<div class="jbtn jempty"></div>'
+      + '<div class="jbtn" onmousedown="mv(0,-1,0)" onmouseup="ms()" onmouseleave="ms()">&#x25BC;</div>'
+      + '<div class="jbtn jempty"></div>'
+      + '</div>'
+      + '<div class="speed-row"><label>Velocidad</label>'
+      + '<input type="range" id="ptz-speed" min="1" max="7" value="3" oninput="document.getElementById(\'spv\').textContent=this.value">'
+      + '<span class="sval" id="spv">3</span></div>'
+      + '</div>'
+      + '<div class="zoom-col">'
+      + '<div class="zbtn" onmousedown="mv(0,0,1)" onmouseup="ms()" onmouseleave="ms()">+</div>'
+      + '<div class="zlabel">ZOOM</div>'
+      + '<div class="zbtn" onmousedown="mv(0,0,-1)" onmouseup="ms()" onmouseleave="ms()">&minus;</div>'
+      + '</div></div></div></div>'
 
-      <div class="card">
-        <div class="card-hd">Vista previa <button class="btn btn-sm" onclick="refreshCtrlSnap()">↻</button></div>
-        <div class="card-bd" style="padding:0">
-          <div class="preview-box" id="ctrl-preview">
-            <div class="preview-placeholder">Click ↻ para capturar</div>
-          </div>
-        </div>
-      </div>
+      + '<div class="card"><div class="card-hd">Vista previa <button class="btn btn-sm" onclick="refreshCtrlSnap()">&#x21BB;</button></div>'
+      + '<div class="card-bd" style="padding:0"><div class="preview-box" id="ctrl-preview">'
+      + '<div class="preview-placeholder">Click &#x21BB; para capturar</div></div></div></div>'
 
-      <div class="card" style="grid-column:1/-1">
-        <div class="card-hd">Presets <span style="color:var(--text3);font-size:9px;font-weight:normal">Click=ir · ⊕=guardar posicion actual</span></div>
-        <div class="card-bd">
-          <div class="preset-grid" id="preset-grid">
-            ${Array.from({length:12},(_,i)=>{
-              const p=ps[i+1];
-              return `<div class="pbtn ${p?'set':''}" onclick="ptzRecall(${i+1})">
-                <span class="pnum">${i+1}</span>
-                <span class="pname">${p?esc(p.name):'—'}</span>
-                <span class="psave" onclick="ptzSave(event,${i+1})">⊕</span>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>
-      </div>`;
+      + '<div class="card" style="grid-column:1/-1"><div class="card-hd">Presets '
+      + '<span style="color:var(--text3);font-size:9px;font-weight:normal">Click=ir &middot; &#x2295;=guardar posicion actual</span></div>'
+      + '<div class="card-bd"><div class="preset-grid">' + presetHTML + '</div></div></div>';
   }
-
   else if (tab === 'image') {
-    wrap.innerHTML = `
-      <div class="card">
-        <div class="card-hd">Exposicion y Brillo</div>
-        <div class="card-bd">
-          <div class="field"><label>Modo Exposicion</label>
-            <select onchange="imgSet('ExposureMode',this.value)">
-              <option value="auto">Auto</option><option value="manual">Manual</option>
-              <option value="shutter">Priority Shutter</option><option value="iris">Priority Iris</option>
-            </select></div>
-          ${imgSlider('Brillo','Brightness',0,10,5)}
-          ${imgSlider('Contraste','Contrast',0,10,5)}
-          ${imgSlider('Saturacion','ChromaSuppress',0,10,5)}
-          ${imgSlider('Nitidez','Sharpness',0,10,5)}
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-hd">Video y Color</div>
-        <div class="card-bd">
-          <div class="field"><label>Balance de Blancos</label>
-            <select onchange="imgSet('WhiteBalance',this.value)">
-              <option value="auto">Auto</option><option value="indoor">Interior 3200K</option>
-              <option value="outdoor">Exterior 5800K</option><option value="manual">Manual</option>
-            </select></div>
-          <div class="field"><label>Formato</label>
-            <select onchange="imgSet('VideoFormat',this.value)">
-              <option value="mpeg4">MPEG-4</option><option value="jpeg">JPEG</option>
-            </select></div>
-          <div class="field"><label>Resolucion</label>
-            <select onchange="imgSet('ImageSize',this.value)">
-              <option value="640x480">640×480 VGA</option>
-              <option value="320x240">320×240 QVGA</option>
-              <option value="160x120">160×120</option>
-            </select></div>
-          <div class="field"><label>Framerate</label>
-            <select onchange="imgSet('FrameRate',this.value)">
-              ${[25,20,15,10,6,5,3,2,1].map(f=>`<option value="${f}">${f} fps</option>`).join('')}
-            </select></div>
-          <div class="field"><label>Dia / Noche</label>
-            <select onchange="imgSet('IRCutFilter',this.value)">
-              <option value="auto">Auto</option><option value="on">Dia</option><option value="off">Noche</option>
-            </select></div>
-          <div class="field"><label>Flip</label>
-            <select onchange="imgSet('Flip',this.value)">
-              <option value="off">Normal</option><option value="on">Volteado (techo)</option>
-            </select></div>
-        </div>
-      </div>`;
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Exposicion y Brillo</div><div class="card-bd">'
+      + '<div class="field"><label>Modo Exposicion</label><select onchange="imgSet(\'ExposureMode\',this.value)">'
+      + '<option value="auto">Auto</option><option value="manual">Manual</option>'
+      + '<option value="shutter">Priority Shutter</option><option value="iris">Priority Iris</option></select></div>'
+      + imgSlider('Brillo','Brightness',0,10,5)
+      + imgSlider('Contraste','Contrast',0,10,5)
+      + imgSlider('Saturacion','ChromaSuppress',0,10,5)
+      + imgSlider('Nitidez','Sharpness',0,10,5)
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Video y Color</div><div class="card-bd">'
+      + '<div class="field"><label>Balance de Blancos</label><select onchange="imgSet(\'WhiteBalance\',this.value)">'
+      + '<option value="auto">Auto</option><option value="indoor">Interior 3200K</option>'
+      + '<option value="outdoor">Exterior 5800K</option><option value="manual">Manual</option></select></div>'
+      + '<div class="field"><label>Formato</label><select onchange="imgSet(\'VideoFormat\',this.value)">'
+      + '<option value="mpeg4">MPEG-4</option><option value="jpeg">JPEG</option></select></div>'
+      + '<div class="field"><label>Resolucion</label><select onchange="imgSet(\'ImageSize\',this.value)">'
+      + '<option value="640x480">640x480 VGA</option><option value="320x240">320x240 QVGA</option>'
+      + '<option value="160x120">160x120</option></select></div>'
+      + '<div class="field"><label>Framerate</label><select onchange="imgSet(\'FrameRate\',this.value)">'
+      + [25,20,15,10,6,5,3,2,1].map(function(f){return '<option value="'+f+'">'+f+' fps</option>';}).join('')
+      + '</select></div>'
+      + '<div class="field"><label>Dia / Noche</label><select onchange="imgSet(\'IRCutFilter\',this.value)">'
+      + '<option value="auto">Auto</option><option value="on">Dia</option><option value="off">Noche</option></select></div>'
+      + '<div class="field"><label>Flip</label><select onchange="imgSet(\'Flip\',this.value)">'
+      + '<option value="off">Normal</option><option value="on">Volteado (techo)</option></select></div>'
+      + '</div></div>';
+  }
+  else if (tab === 'network') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Direccion IP</div><div class="card-bd">'
+      + '<div class="field"><label>Modo</label><select id="n-mode">'
+      + '<option value="static">Estatico</option><option value="dhcp">DHCP</option></select></div>'
+      + '<div class="field"><label>Direccion IP</label><input class="net-input" id="n-ip" placeholder="192.168.1.100"></div>'
+      + '<div class="field"><label>Mascara</label><input class="net-input" id="n-mask" placeholder="255.255.255.0"></div>'
+      + '<div class="field"><label>Gateway</label><input class="net-input" id="n-gw" placeholder="192.168.1.1"></div>'
+      + '<div class="field"><label>DNS 1</label><input class="net-input" id="n-dns1" placeholder="8.8.8.8"></div>'
+      + '<div class="field"><label>DNS 2</label><input class="net-input" id="n-dns2" placeholder="8.8.4.4"></div>'
+      + '<button class="btn btn-primary" onclick="applyNet()">Aplicar</button>'
+      + '<div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--text3)">La camara se reiniciara</div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Puertos y NTP</div><div class="card-bd">'
+      + '<div class="field"><label>Puerto HTTP</label><input class="net-input" id="n-http" placeholder="80"></div>'
+      + '<div class="field"><label>Puerto RTSP</label><input class="net-input" id="n-rtsp" placeholder="554"></div>'
+      + '<div class="field"><label>Servidor NTP</label><input class="net-input" id="n-ntp" placeholder="pool.ntp.org"></div>'
+      + '<div class="field"><label>Hostname</label><input class="net-input" id="n-host" placeholder="SNC-RZ25P"></div>'
+      + '<button class="btn" onclick="applyPorts()">Aplicar puertos</button>'
+      + '</div></div>';
+  }
+  else if (tab === 'ftp') {
+    wrap.innerHTML =
+      // ── Server config card ──────────────────────────────────────────────────
+      '<div class="card"><div class="card-hd">Servidor FTP'
+      + '<button class="btn btn-sm" onclick="ftpLoad()">&#x21BB; Leer camara</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>IP / Hostname del servidor FTP</label>'
+      + '<input class="net-input" id="ftp-server" placeholder="192.168.1.50"></div>'
+      + '<div class="field"><label>Puerto</label>'
+      + '<input class="net-input" id="ftp-port" placeholder="21" style="width:100px"></div>'
+      + '<div class="field"><label>Usuario FTP</label>'
+      + '<input class="net-input" id="ftp-user" placeholder="ftpuser"></div>'
+      + '<div class="field"><label>Contrasena FTP</label>'
+      + '<input class="net-input" type="password" id="ftp-pass" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"></div>'
+      + '<div class="field"><label>Directorio remoto</label>'
+      + '<input class="net-input" id="ftp-dir" placeholder="/camaras/entrada"></div>'
+      + '<div class="field"><label>Prefijo de archivo (nombre base)</label>'
+      + '<input class="net-input" id="ftp-prefix" placeholder="cam01_"></div>'
+      + '<div class="field"><label>Modo de conexion</label>'
+      + '<select id="ftp-passive" style="width:100%">'
+      + '<option value="1">Pasivo (PASV) — recomendado detras de NAT</option>'
+      + '<option value="0">Activo (PORT)</option>'
+      + '</select></div>'
+      + '<div class="field"><label>Formato de imagen a enviar</label>'
+      + '<select id="ftp-imgsize" style="width:100%">'
+      + '<option value="640x480">640x480 VGA</option>'
+      + '<option value="320x240">320x240 QVGA</option>'
+      + '<option value="160x120">160x120</option>'
+      + '</select></div>'
+      + '<div class="flex gap8 mt12">'
+      + '<button class="btn btn-primary flex1" onclick="ftpSave()">Guardar config FTP</button>'
+      + '<button class="btn btn-sm" onclick="ftpTest()" title="Dispara una foto ahora y la envia al servidor">&#x1F4E4; Test</button>'
+      + '</div>'
+      + '<div id="ftp-status" style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)"></div>'
+      + '</div></div>'
+
+      // ── Preset patrol card ─────────────────────────────────────────────────
+      + '<div class="card"><div class="card-hd">Patrulla por presets + FTP</div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);margin-bottom:14px;line-height:1.6">'
+      + 'Al activar la patrulla, la camara recorre los presets seleccionados en orden,'
+      + ' espera a que se detenga y envia una foto por FTP desde cada posicion.'
+      + '</div>'
+      + '<div class="field"><label>Presets a visitar (marca los activos)</label>'
+      + '<div id="ftp-preset-sel" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px">'
+      + (function() {
+          var html = '';
+          for (var i = 1; i <= 12; i++) {
+            var p = (presets[currentCamId] || {})[i];
+            html += '<div class="fpbtn" id="fpbtn-' + i + '" data-slot="' + i + '" onclick="ftpTogglePreset(this)"'
+              + ' style="aspect-ratio:1;background:var(--s2);border:1px solid var(--border2);border-radius:3px;'
+              + 'cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;'
+              + 'font-family:var(--mono);font-size:11px;color:var(--text2);transition:all .15s;user-select:none">'
+              + '<span style="font-size:14px;font-weight:500">' + i + '</span>'
+              + '<span style="font-size:8px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;padding:0 3px">'
+              + (p ? esc(p.name) : '&mdash;') + '</span></div>';
+          }
+          return html;
+        })()
+      + '</div></div>'
+      + '<div class="field mt12"><label>Retardo por posicion (ms) — tiempo para que la camara termine de moverse</label>'
+      + '<div class="flex gap8" style="margin-top:4px;align-items:center">'
+      + '<input type="range" id="ftp-delay" min="500" max="10000" step="500" value="2000" style="flex:1;accent-color:var(--accent)"'
+      + ' oninput="document.getElementById(\'ftp-delay-val\').textContent=(this.value/1000).toFixed(1)+\'s\'">'
+      + '<span id="ftp-delay-val" style="font-family:var(--mono);font-size:11px;color:var(--accent);min-width:32px">2.0s</span>'
+      + '</div></div>'
+      + '<div class="flex gap8 mt12">'
+      + '<button class="btn btn-primary flex1" onclick="ftpPatrol()">&#x25B6; Iniciar patrulla FTP</button>'
+      + '<button class="btn btn-sm" onclick="ftpPresetSingle()" title="Ir al preset actual y disparar FTP">&#x1F4F7; Foto en posicion actual</button>'
+      + '</div>'
+      + '<div id="ftp-patrol-status" style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)"></div>'
+      + '</div></div>';
+
+    // Load current FTP config from camera
+    ftpLoad();
   }
 
-  else if (tab === 'network') {
-    wrap.innerHTML = `
-      <div class="card">
-        <div class="card-hd">Direccion IP</div>
-        <div class="card-bd">
-          <div class="field"><label>Modo</label>
-            <select id="n-mode" style="width:100%"><option value="static">Estatico</option><option value="dhcp">DHCP</option></select></div>
-          <div class="field"><label>Direccion IP</label><input class="net-input" id="n-ip" placeholder="192.168.1.100"></div>
-          <div class="field"><label>Mascara</label><input class="net-input" id="n-mask" placeholder="255.255.255.0"></div>
-          <div class="field"><label>Gateway</label><input class="net-input" id="n-gw" placeholder="192.168.1.1"></div>
-          <div class="field"><label>DNS 1</label><input class="net-input" id="n-dns1" placeholder="8.8.8.8"></div>
-          <div class="field"><label>DNS 2</label><input class="net-input" id="n-dns2" placeholder="8.8.4.4"></div>
-          <button class="btn btn-primary" onclick="applyNet()">Aplicar</button>
-          <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--text3)">⚠ La camara se reiniciara</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-hd">Puertos y NTP</div>
-        <div class="card-bd">
-          <div class="field"><label>Puerto HTTP</label><input class="net-input" id="n-http" placeholder="80"></div>
-          <div class="field"><label>Puerto RTSP</label><input class="net-input" id="n-rtsp" placeholder="554"></div>
-          <div class="field"><label>Servidor NTP</label><input class="net-input" id="n-ntp" placeholder="pool.ntp.org"></div>
-          <div class="field"><label>Hostname</label><input class="net-input" id="n-host" placeholder="SNC-RZ25P"></div>
-          <button class="btn" onclick="applyPorts()">Aplicar puertos</button>
-        </div>
-      </div>`;
+  // ── SMTP ────────────────────────────────────────────────────────────────────
+  else if (tab === 'smtp') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Servidor SMTP'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'smtp\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Servidor SMTP</label><input class="net-input" id="smtp-SmtpServer" placeholder="smtp.empresa.com"></div>'
+      + '<div class="field"><label>Puerto SMTP</label><input class="net-input" id="smtp-SmtpPort" placeholder="25" style="width:100px"></div>'
+      + '<div class="field"><label>Conexion segura</label>'
+      + '<select id="smtp-SmtpSsl" style="width:100%"><option value="off">Ninguna</option><option value="ssl">SSL</option><option value="starttls">STARTTLS</option></select></div>'
+      + '<div class="field"><label>Autenticacion</label>'
+      + '<select id="smtp-SmtpAuth" style="width:100%"><option value="none">Ninguna</option><option value="login">LOGIN</option><option value="plain">PLAIN</option><option value="crammd5">CRAM-MD5</option></select></div>'
+      + '<div class="field"><label>Usuario SMTP</label><input class="net-input" id="smtp-SmtpUser" placeholder="usuario@empresa.com"></div>'
+      + '<div class="field"><label>Contrasena SMTP</label><input class="net-input" type="password" id="smtp-SmtpPasswd" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Destinatario y Mensaje</div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Remitente (From)</label><input class="net-input" id="smtp-SmtpFrom" placeholder="camara@empresa.com"></div>'
+      + '<div class="field"><label>Destinatario (To)</label><input class="net-input" id="smtp-SmtpTo" placeholder="admin@empresa.com"></div>'
+      + '<div class="field"><label>Asunto</label><input class="net-input" id="smtp-SmtpSubject" placeholder="[Alerta] Camara SNC-RZ25P"></div>'
+      + '<div class="field"><label>Texto del correo</label>'
+      + '<input class="net-input" id="smtp-SmtpBody" placeholder="Se ha detectado movimiento en la camara."></div>'
+      + '<div class="field"><label>Adjuntar imagen</label>'
+      + '<select id="smtp-SmtpAttachImage" style="width:100%"><option value="on">Si - adjuntar snapshot</option><option value="off">No</option></select></div>'
+      + '<div class="field"><label>Sufijo nombre de archivo</label>'
+      + '<select id="smtp-SmtpFileSuffix" style="width:100%"><option value="datetime">Fecha y hora</option><option value="sequence">Numero secuencial</option></select></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Buffer de alarma SMTP</div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Imagenes antes del trigger</label>'
+      + '<select id="smtp-SmtpPreAlarm" style="width:100%">'
+      + ['0','1','2','3','4','5'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('')+'</select></div>'
+      + '<div class="field"><label>Imagenes despues del trigger</label>'
+      + '<select id="smtp-SmtpPostAlarm" style="width:100%">'
+      + ['0','1','2','3','4','5','10','15','20'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('')+'</select></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Acciones</div>'
+      + '<div class="card-bd flex gap8">'
+      + '<button class="btn btn-primary flex1" onclick="smtpSave()">Guardar config SMTP</button>'
+      + '<button class="btn btn-sm" onclick="smtpTest()" title="Envia un email de prueba ahora">&#x2709; Test</button>'
+      + '</div>'
+      + '<div id="smtp-status" style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)"></div>'
+      + '</div></div>';
+    sectionLoad('smtp');
+  }
+
+  // ── Alarmas ─────────────────────────────────────────────────────────────────
+  else if (tab === 'alarmas') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Buffer de Alarma'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'alarmbuffer\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.6;margin-bottom:14px">'
+      + 'El buffer de alarma captura imagenes antes y despues del evento y las guarda o envia por FTP/SMTP.'
+      + '</div>'
+      + '<div class="field"><label>Imagenes pre-alarma</label>'
+      + '<select id="ab-PreAlarmImage" style="width:100%">'
+      + ['0','1','2','3','4','5'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('')+'</select></div>'
+      + '<div class="field"><label>Imagenes post-alarma</label>'
+      + '<select id="ab-PostAlarmImage" style="width:100%">'
+      + ['1','2','3','5','10','15','20'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('')+'</select></div>'
+      + '<div class="field"><label>Intervalo entre capturas (s)</label>'
+      + '<select id="ab-AlarmInterval" style="width:100%">'
+      + ['0','1','2','3','5','10'].map(function(v){return '<option value="'+v+'">'+v+'s</option>';}).join('')+'</select></div>'
+      + '<button class="btn btn-primary" onclick="alarmBufSave()" style="width:100%">Guardar</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Sensor de Entrada (Sensor Input)'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'sensorin\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Tipo de contacto del sensor</label>'
+      + '<select id="si-SensorInMode" style="width:100%">'
+      + '<option value="nc">NC - Normalmente cerrado</option>'
+      + '<option value="no">NO - Normalmente abierto</option>'
+      + '</select></div>'
+      + '<div class="field"><label>Accion al activarse el sensor</label>'
+      + '<select id="si-SensorInAction" style="width:100%">'
+      + '<option value="ftp">Enviar imagen FTP</option>'
+      + '<option value="smtp">Enviar email SMTP</option>'
+      + '<option value="both">FTP y SMTP</option>'
+      + '<option value="memory">Grabar en CF</option>'
+      + '<option value="none">Solo registrar</option>'
+      + '</select></div>'
+      + '<button class="btn btn-primary" onclick="sensorInSave()" style="width:100%;margin-top:12px">Guardar</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Salida de Alarma'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'alarmout\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Salida alarma 1</label>'
+      + '<select id="ao-AlarmOut1" style="width:100%" onchange="advSet(\'/command/alarmout.cgi\',\'AlarmOut1\',this.value)">'
+      + '<option value="off">OFF</option><option value="on">ON</option></select></div>'
+      + '<div class="field"><label>Salida alarma 2</label>'
+      + '<select id="ao-AlarmOut2" style="width:100%" onchange="advSet(\'/command/alarmout.cgi\',\'AlarmOut2\',this.value)">'
+      + '<option value="off">OFF</option><option value="on">ON</option></select></div>'
+      + '<div class="field"><label>Duracion pulso de alarma (s)</label>'
+      + '<input class="net-input" id="ao-AlarmOutDuration" placeholder="5">'
+      + '<button class="btn btn-sm mt8" onclick="advSet(\'/command/alarmout.cgi\',\'AlarmOutDuration\',document.getElementById(\'ao-AlarmOutDuration\').value)">Aplicar</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Memoria de Imagen (CF Card)'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'imagememory\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Grabacion en CF</label>'
+      + '<select id="im-ImageMemory" style="width:100%">'
+      + '<option value="off">Desactivada</option>'
+      + '<option value="alarm">Por alarma</option>'
+      + '<option value="periodic">Periodica</option>'
+      + '</select></div>'
+      + '<div class="field"><label>Intervalo periodico (s)</label>'
+      + '<input class="net-input" id="im-ImageMemoryInterval" placeholder="60">'
+      + '</div>'
+      + '<div class="field"><label>Destino adicional</label>'
+      + '<select id="im-ImageMemoryDest" style="width:100%">'
+      + '<option value="cf">Solo CF</option>'
+      + '<option value="ftp">CF + FTP</option>'
+      + '<option value="smtp">CF + SMTP</option>'
+      + '</select></div>'
+      + '<button class="btn btn-primary" onclick="imageMemSave()" style="width:100%;margin-top:12px">Guardar</button>'
+      + '</div></div>';
+    sectionLoad('alarmbuffer');
+    sectionLoad('sensorin');
+    sectionLoad('alarmout');
+    sectionLoad('imagememory');
+  }
+
+  // ── Triggers ─────────────────────────────────────────────────────────────────
+  else if (tab === 'triggers') {
+    wrap.innerHTML =
+      '<div class="card" style="grid-column:1/-1"><div class="card-hd">Acciones por Evento'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'trigger\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.6;margin-bottom:16px">'
+      + 'Define que acciones se ejecutan cuando ocurre cada tipo de evento. Se pueden combinar multiples acciones por evento.'
+      + '</div>'
+
+      + triggerRow('Deteccion de movimiento','MotionDetectTrigger')
+      + triggerRow('Entrada de sensor externo','SensorInTrigger')
+      + triggerRow('Alarma interna','AlarmTrigger')
+      + triggerRow('Periodica (intervalo)','PeriodicTrigger')
+
+      + '<div class="flex gap8" style="margin-top:16px">'
+      + '<button class="btn btn-primary flex1" onclick="triggerSave()">Guardar configuracion de triggers</button>'
+      + '</div>'
+      + '</div></div>'
+
+      + '<div class="card" style="grid-column:1/-1"><div class="card-hd">Tour Automatico Nativo'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'tour\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.6;margin-bottom:14px">'
+      + 'Configura la patrulla automatica interna de la camara (independiente del servidor).'
+      + '</div>'
+      + '<div class="grid-2">'
+      + '<div class="field"><label>Modo tour</label>'
+      + '<select id="tour-TourMode" style="width:100%">'
+      + '<option value="off">Desactivado</option>'
+      + '<option value="preset">Recorrido por presets</option>'
+      + '</select></div>'
+      + '<div class="field"><label>Intervalo entre posiciones (s)</label>'
+      + '<input class="net-input" id="tour-TourInterval" placeholder="10">'
+      + '</div></div>'
+      + '<button class="btn btn-primary" onclick="tourSave()" style="margin-top:8px">Guardar tour</button>'
+      + '</div></div>';
+    sectionLoad('trigger');
+    sectionLoad('tour');
+  }
+
+  // ── Schedule ─────────────────────────────────────────────────────────────────
+  else if (tab === 'schedule') {
+    wrap.innerHTML =
+      '<div class="card" style="grid-column:1/-1"><div class="card-hd">Programacion de Alarmas'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'schedule\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.6;margin-bottom:16px">'
+      + 'Define en que periodos horarios esta activa la deteccion de alarma. '
+      + 'Fuera de estos horarios, los triggers de alarma no se disparan.'
+      + '</div>'
+      + '<div class="field"><label>Modo de activacion</label>'
+      + '<select id="sch-ScheduleMode" style="width:300px">'
+      + '<option value="always">Siempre activa</option>'
+      + '<option value="schedule">Solo en horario programado</option>'
+      + '</select></div>'
+      + scheduleGrid()
+      + '<div class="flex gap8" style="margin-top:16px">'
+      + '<button class="btn btn-primary" onclick="scheduleSave()">Guardar horario</button>'
+      + '<button class="btn btn-sm" onclick="scheduleSelectAll()">Seleccionar todo</button>'
+      + '<button class="btn btn-sm" onclick="scheduleSelectNone()">Limpiar</button>'
+      + '</div></div></div>';
+    sectionLoad('schedule');
+  }
+
+  // ── Usuarios ─────────────────────────────────────────────────────────────────
+  else if (tab === 'users') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Gestion de Usuarios'
+      + '<button class="btn btn-sm" onclick="usersLoad()">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd" style="padding:0"><div id="users-list">'
+      + '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--text3)">Cargando...</div>'
+      + '</div></div></div>'
+
+      + '<div class="card"><div class="card-hd">Crear / Editar Usuario</div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Nombre de usuario</label><input class="net-input" id="user-name" placeholder="operador1"></div>'
+      + '<div class="field"><label>Contrasena</label><input class="net-input" type="password" id="user-pass" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"></div>'
+      + '<div class="field"><label>Nivel de acceso</label>'
+      + '<select id="user-level" style="width:100%">'
+      + '<option value="admin">Administrador — acceso total</option>'
+      + '<option value="full">Full — puede ver y controlar</option>'
+      + '<option value="pantiltlight">Pan/Tilt — solo mover camara</option>'
+      + '<option value="view">View — solo visualizar</option>'
+      + '</select></div>'
+      + '<div class="flex gap8 mt12">'
+      + '<button class="btn btn-primary flex1" onclick="userSave()">Guardar usuario</button>'
+      + '<button class="btn btn-err btn-sm" onclick="userDelete()">Eliminar</button>'
+      + '</div>'
+      + '<div id="user-status" style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)"></div>'
+      + '</div></div>';
+    usersLoad();
+  }
+
+  // ── Security ─────────────────────────────────────────────────────────────────
+  else if (tab === 'security') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Filtrado de IP'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'ipfilter\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.6;margin-bottom:14px">'
+      + 'Define las IPs que pueden acceder a la camara. Usa 0.0.0.0 para permitir cualquier IP.'
+      + '</div>'
+      + '<div class="field"><label>Modo de filtrado</label>'
+      + '<select id="ipf-IpFilterMode" style="width:100%">'
+      + '<option value="off">Desactivado — cualquier IP puede conectarse</option>'
+      + '<option value="whitelist">Lista blanca — solo IPs permitidas</option>'
+      + '<option value="blacklist">Lista negra — bloquear IPs especificas</option>'
+      + '</select></div>'
+      + '<div class="field"><label>IP permitida 1</label><input class="net-input" id="ipf-IpFilter1" placeholder="192.168.1.0"></div>'
+      + '<div class="field"><label>Mascara 1</label><input class="net-input" id="ipf-IpFilterMask1" placeholder="255.255.255.0"></div>'
+      + '<div class="field"><label>IP permitida 2</label><input class="net-input" id="ipf-IpFilter2" placeholder="0.0.0.0"></div>'
+      + '<div class="field"><label>Mascara 2</label><input class="net-input" id="ipf-IpFilterMask2" placeholder="0.0.0.0"></div>'
+      + '<button class="btn btn-primary" onclick="ipFilterSave()" style="width:100%;margin-top:4px">Guardar filtros IP</button>'
+      + '<div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--warn)">&#x26A0; Configurar mal el filtro de IP puede bloquearte el acceso a la camara</div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">SNMP'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'snmp\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Community de lectura</label><input class="net-input" id="snmp-ReadCommunity" placeholder="public"></div>'
+      + '<div class="field"><label>Community de escritura</label><input class="net-input" id="snmp-WriteCommunity" placeholder="private"></div>'
+      + '<div class="field"><label>Host para traps</label><input class="net-input" id="snmp-TrapHost" placeholder="192.168.1.10"></div>'
+      + '<div class="field"><label>sysLocation</label><input class="net-input" id="snmp-sysLocation" placeholder="Sala de servidores"></div>'
+      + '<div class="field"><label>sysContact</label><input class="net-input" id="snmp-sysContact" placeholder="admin@empresa.com"></div>'
+      + '<button class="btn btn-primary" onclick="snmpSave()" style="width:100%">Guardar SNMP</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Control de Ancho de Banda'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'bandwidth\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Limite de bandwidth</label>'
+      + '<select id="bw-BandwidthControl" style="width:100%">'
+      + '<option value="off">Sin limite</option>'
+      + ['64','128','256','384','512','768','1024','2048'].map(function(v){return '<option value="'+v+'">'+v+' kbps max</option>';}).join('')
+      + '</select></div>'
+      + '<button class="btn btn-primary" onclick="bwSave()" style="width:100%">Guardar</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">PPPoE'
+      + '<button class="btn btn-sm" onclick="sectionLoad(\'pppoe\')">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>PPPoE</label>'
+      + '<select id="pppoe-PPPoE" style="width:100%"><option value="off">Desactivado</option><option value="on">Activado</option></select></div>'
+      + '<div class="field"><label>Usuario PPPoE</label><input class="net-input" id="pppoe-PPPoEUser" placeholder="usuario@isp.com"></div>'
+      + '<div class="field"><label>Contrasena PPPoE</label><input class="net-input" type="password" id="pppoe-PPPoEPasswd" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"></div>'
+      + '<button class="btn btn-primary" onclick="pppoeSave()" style="width:100%">Guardar PPPoE</button>'
+      + '</div></div>';
+    sectionLoad('ipfilter');
+    sectionLoad('snmp');
+    sectionLoad('bandwidth');
+    sectionLoad('pppoe');
+  }
+
+  else if (tab === 'advanced') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Deteccion de Movimiento'
+      + '<button class="btn btn-sm" onclick="advLoad(\'camera\',advMotionFields)">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Deteccion de Movimiento</label>'
+      + '<select id="adv-MotionDetection" onchange="advSet(\'/command/camera.cgi\',\'MotionDetection\',this.value)">'
+      + '<option value="off">Desactivada</option><option value="on">Activada</option></select></div>'
+      + '<div class="img-param"><div class="ip-hd"><span class="ip-name">Sensibilidad</span><span class="ip-val" id="v-adv-MD">5</span></div>'
+      + '<input type="range" class="islider" id="adv-MotionDetectionSensitivity" min="1" max="10" value="5"'
+      + ' oninput="document.getElementById(\'v-adv-MD\').textContent=this.value"'
+      + ' onchange="advSet(\'/command/camera.cgi\',\'MotionDetectionSensitivity\',this.value)"></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Alarmas I/O'
+      + '<button class="btn btn-sm" onclick="advLoad(\'alarmout\',{})">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Salida Alarma 1</label>'
+      + '<select id="adv-AlarmOut1" onchange="advSet(\'/command/alarmout.cgi\',\'AlarmOut1\',this.value)">'
+      + '<option value="off">OFF</option><option value="on">ON</option></select></div>'
+      + '<div class="field"><label>Salida Alarma 2</label>'
+      + '<select id="adv-AlarmOut2" onchange="advSet(\'/command/alarmout.cgi\',\'AlarmOut2\',this.value)">'
+      + '<option value="off">OFF</option><option value="on">ON</option></select></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Stream Video'
+      + '<button class="btn btn-sm" onclick="advLoad(\'camera\',{})">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Modo Video</label>'
+      + '<select id="adv-VideoFormat" onchange="advSet(\'/command/camera.cgi\',\'VideoFormat\',this.value)">'
+      + '<option value="mpeg4">MPEG-4</option><option value="jpeg">JPEG</option></select></div>'
+      + '<div class="field"><label>Bitrate MPEG-4 (kbps)</label>'
+      + '<select id="adv-BitRate" onchange="advSet(\'/command/camera.cgi\',\'BitRate\',this.value)">'
+      + ['64','128','256','384','512','768','1024'].map(function(v){return '<option value="'+v+'">'+v+' kbps</option>';}).join('')
+      + '</select></div>'
+      + '<div class="field"><label>Calidad JPEG</label>'
+      + '<select id="adv-JPEGQuality" onchange="advSet(\'/command/camera.cgi\',\'JPEGQuality\',this.value)">'
+      + ['1','2','3','4','5','6','7','8','9','10'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('')
+      + '</select></div>'
+      + '<div class="field"><label>Multicast</label>'
+      + '<select id="adv-Multicast" onchange="advSet(\'/command/camera.cgi\',\'Multicast\',this.value)">'
+      + '<option value="off">Desactivado</option><option value="on">Activado</option></select></div>'
+      + '<div class="field"><label>Direccion Multicast</label>'
+      + '<input class="net-input" id="adv-MulticastAddress" placeholder="224.0.0.1">'
+      + '<button class="btn btn-sm mt8" onclick="advSet(\'/command/camera.cgi\',\'MulticastAddress\',document.getElementById(\'adv-MulticastAddress\').value)">Aplicar</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Audio'
+      + '<button class="btn btn-sm" onclick="advLoad(\'camera\',{})">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Audio entrada</label>'
+      + '<select id="adv-AudioInput" onchange="advSet(\'/command/camera.cgi\',\'AudioInput\',this.value)">'
+      + '<option value="off">Desactivado</option><option value="on">Activado</option></select></div>'
+      + '<div class="img-param"><div class="ip-hd"><span class="ip-name">Volumen entrada</span><span class="ip-val" id="v-adv-AV">5</span></div>'
+      + '<input type="range" class="islider" id="adv-AudioInputVolume" min="1" max="10" value="5"'
+      + ' oninput="document.getElementById(\'v-adv-AV\').textContent=this.value"'
+      + ' onchange="advSet(\'/command/camera.cgi\',\'AudioInputVolume\',this.value)"></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Fecha y Hora'
+      + '<button class="btn btn-sm" onclick="advLoad(\'datetime\',{})">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Sincronizar con NTP</label>'
+      + '<select id="adv-NTPSync" onchange="advSet(\'/command/datetime.cgi\',\'NTPSync\',this.value)">'
+      + '<option value="on">Si</option><option value="off">No - hora manual</option></select></div>'
+      + '<div class="field"><label>Servidor NTP</label>'
+      + '<input class="net-input" id="adv-NTPServer" placeholder="pool.ntp.org">'
+      + '<button class="btn btn-sm mt8" onclick="advSet(\'/command/datetime.cgi\',\'NTPServer\',document.getElementById(\'adv-NTPServer\').value)">Aplicar</button>'
+      + '</div>'
+      + '<div class="field"><label>Zona horaria (offset minutos desde UTC)</label>'
+      + '<select id="adv-TimeZone" onchange="advSet(\'/command/datetime.cgi\',\'TimeZone\',this.value)">'
+      + [['UTC-8 (PST)','-480'],['UTC-6 (CST)','-360'],['UTC-5 (EST)','-300'],['UTC+0','0'],['UTC+1 (CET)','60'],['UTC+2 (EET)','120'],['UTC+3','180']]
+        .map(function(z){return '<option value="'+z[1]+'">'+z[0]+'</option>';}).join('')
+      + '</select></div>'
+      + '<div class="field"><label>Hora actual del servidor</label>'
+      + '<button class="btn" onclick="advSyncTime()">&#x23F0; Sincronizar con hora de este PC</button>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Pan/Tilt/Zoom - Limites'
+      + '<button class="btn btn-sm" onclick="advLoad(\'ptz\',{})">&#x21BB; Leer</button></div>'
+      + '<div class="card-bd">'
+      + '<div class="field"><label>Zoom digital</label>'
+      + '<select id="adv-DigitalZoom" onchange="advSet(\'/command/ptzf.cgi\',\'DigitalZoom\',this.value)">'
+      + '<option value="off">Desactivado</option><option value="on">Activado</option></select></div>'
+      + '<div class="img-param"><div class="ip-hd"><span class="ip-name">Vel. max Pan</span><span class="ip-val" id="v-adv-PS">7</span></div>'
+      + '<input type="range" class="islider" id="adv-PanSpeed" min="1" max="7" value="7"'
+      + ' oninput="document.getElementById(\'v-adv-PS\').textContent=this.value"'
+      + ' onchange="advSet(\'/command/ptzf.cgi\',\'PanMaxSpeed\',this.value)"></div>'
+      + '<div class="img-param"><div class="ip-hd"><span class="ip-name">Vel. max Tilt</span><span class="ip-val" id="v-adv-TS">7</span></div>'
+      + '<input type="range" class="islider" id="adv-TiltSpeed" min="1" max="7" value="7"'
+      + ' oninput="document.getElementById(\'v-adv-TS\').textContent=this.value"'
+      + ' onchange="advSet(\'/command/ptzf.cgi\',\'TiltMaxSpeed\',this.value)"></div>'
+      + '</div></div>'
+
+      + '<div class="card" style="grid-column:1/-1"><div class="card-hd">Consola CGI Raw</div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);margin-bottom:12px">'
+      + 'Envia comandos CGI directamente. Endpoint: /command/nombre.cgi &nbsp; Params: Clave=Valor&Clave2=Valor2'
+      + '</div>'
+      + '<div class="flex gap8 mb12">'
+      + '<input class="net-input flex1" style="margin-top:0" id="raw-endpoint" placeholder="/command/camera.cgi">'
+      + '<input class="net-input flex1" style="margin-top:0" id="raw-params" placeholder="Brightness=7&Contrast=5">'
+      + '<button class="btn" onclick="rawCgi()">Enviar</button>'
+      + '</div>'
+      + '<div id="raw-result" style="background:var(--bg);border:1px solid var(--border);border-radius:2px;padding:12px;'
+      + 'font-family:var(--mono);font-size:10px;color:var(--ok);min-height:60px;white-space:pre-wrap">Respuesta aqui...</div>'
+      + '</div></div>';
+  }
+
+  else if (tab === 'backup') {
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Crear Backup</div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);line-height:1.7;margin-bottom:16px">'
+      + 'Lee toda la configuracion de la camara (imagen, red, FTP, PTZ, alarmas) y la guarda como JSON en el servidor.'
+      + '</div>'
+      + '<button class="btn btn-primary" onclick="backupCreate()" style="width:100%">&#x1F4BE; Crear backup ahora</button>'
+      + '<div id="backup-create-status" style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)"></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Backups Guardados'
+      + '<button class="btn btn-sm" onclick="backupListLoad()">&#x21BB;</button></div>'
+      + '<div class="card-bd" style="padding:0"><div id="backup-list-wrap">'
+      + '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--text3)">Cargando...</div>'
+      + '</div></div></div>'
+
+      + '<div class="card"><div class="card-hd">Restaurar Configuracion</div>'
+      + '<div class="card-bd">'
+      + '<div style="font-family:var(--mono);font-size:10px;color:var(--warn);line-height:1.6;margin-bottom:14px;'
+      + 'padding:10px;background:rgba(255,152,0,.06);border:1px solid rgba(255,152,0,.2);border-radius:2px">'
+      + '&#x26A0; Solo se restauran parametros de imagen y FTP. Los parametros de red (IP, puertos) NO se restauran.'
+      + '</div>'
+      + '<div class="field"><label>Backup a restaurar</label>'
+      + '<select id="restore-select" style="width:100%"><option value="">-- Selecciona --</option></select></div>'
+      + '<button class="btn btn-warn" onclick="backupRestore()" style="width:100%">&#x21A9; Restaurar</button>'
+      + '<div id="restore-status" style="margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--text3)"></div>'
+      + '</div></div>'
+
+      + '<div class="card"><div class="card-hd">Importar desde archivo</div>'
+      + '<div class="card-bd">'
+      + '<input type="file" id="backup-import-file" accept=".json"'
+      + ' style="background:var(--bg);border:1px solid var(--border2);border-radius:2px;padding:8px;color:var(--text);'
+      + 'font-family:var(--mono);font-size:11px;width:100%;cursor:pointer;margin-bottom:10px">'
+      + '<button class="btn" onclick="backupImport()" style="width:100%">&#x1F4E5; Importar JSON</button>'
+      + '</div></div>';
+
+    backupListLoad();
   }
 
   else if (tab === 'system') {
-    const s = camStatus[currentCamId] || {};
-    const c2 = cameras[currentCamId];
-    wrap.innerHTML = `
-      <div class="card">
-        <div class="card-hd">Estado <button class="btn btn-sm" onclick="loadSysInfo()">↻</button></div>
-        <div class="card-bd" style="padding:0">
-          <table class="info-table" id="sys-table">
-            <tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Estado</td>
-                <td style="padding:8px 14px;font-family:var(--mono);font-size:11px;color:${s.online?'var(--ok)':'var(--err)'}">${s.online?'EN LINEA':'DESCONECTADA'}</td></tr>
-            <tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Latencia</td>
-                <td style="padding:8px 14px;font-family:var(--mono);font-size:11px">${s.latency||'—'} ms</td></tr>
-            <tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Ultimo contacto</td>
-                <td style="padding:8px 14px;font-family:var(--mono);font-size:11px">${s.lastSeen ? new Date(s.lastSeen).toLocaleString() : '—'}</td></tr>
-          </table>
-          <div id="sys-extra"></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-hd">URLs de stream</div>
-        <div class="card-bd" style="font-family:var(--mono);font-size:10px;line-height:2.2;color:var(--text2)">
-          <div>MJPEG: <span style="color:var(--accent)">http://${c2.ip}/image</span></div>
-          <div>RTSP:  <span style="color:var(--accent)">rtsp://${c2.ip}/video1</span></div>
-          <div>HTTP:  <span style="color:var(--accent)">http://${c2.ip}/</span></div>
-        </div>
-      </div>
-      <div class="card" style="grid-column:1/-1">
-        <div class="card-hd">Acciones</div>
-        <div class="card-bd flex gap8">
-          <button class="btn" onclick="sysAction('reboot')">↺ Reiniciar</button>
-          <button class="btn btn-warn" onclick="sysAction('factoryreset')">⚠ Reset fabrica</button>
-          <button class="btn btn-sm" style="margin-left:auto" onclick="openEditModal()">✎ Editar camara</button>
-        </div>
-      </div>`;
+    var s = camStatus[currentCamId] || {};
+    wrap.innerHTML =
+      '<div class="card"><div class="card-hd">Estado <button class="btn btn-sm" onclick="loadSysInfo()">&#x21BB;</button></div>'
+      + '<div class="card-bd" style="padding:0">'
+      + '<table style="width:100%;border-collapse:collapse" id="sys-table">'
+      + '<tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Estado</td>'
+      + '<td style="padding:8px 14px;font-family:var(--mono);font-size:11px;color:' + (s.online ? 'var(--ok)' : 'var(--err)') + '">' + (s.online ? 'EN LINEA' : 'DESCONECTADA') + '</td></tr>'
+      + '<tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Latencia</td>'
+      + '<td style="padding:8px 14px;font-family:var(--mono);font-size:11px">' + (s.latency || '&mdash;') + ' ms</td></tr>'
+      + '<tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Ultimo contacto</td>'
+      + '<td style="padding:8px 14px;font-family:var(--mono);font-size:11px">' + (s.lastSeen ? new Date(s.lastSeen).toLocaleString() : '&mdash;') + '</td></tr>'
+      + '</table><div id="sys-extra"></div></div></div>'
+      + '<div class="card"><div class="card-hd">URLs de Stream</div><div class="card-bd" style="font-family:var(--mono);font-size:10px;line-height:2.2;color:var(--text2)">'
+      + '<div>MJPEG: <span style="color:var(--accent)">http://' + c.ip + '/image</span></div>'
+      + '<div>RTSP: <span style="color:var(--accent)">rtsp://' + c.ip + '/video1</span></div>'
+      + '</div></div>'
+      + '<div class="card" style="grid-column:1/-1"><div class="card-hd">Acciones</div><div class="card-bd flex gap8">'
+      + '<button class="btn" onclick="sysAction(\'reboot\')">&#x21BA; Reiniciar</button>'
+      + '<button class="btn btn-warn" onclick="sysAction(\'factoryreset\')">&#x26A0; Reset fabrica</button>'
+      + '<button class="btn btn-sm" style="margin-left:auto" onclick="openEditModal()">&#x270E; Editar</button>'
+      + '</div></div>';
     loadSysInfo();
   }
 }
 
-async function loadSysInfo() {
-  const r = await POST(`/${currentCamId}/inquiry/system`);
-  const extra = document.getElementById('sys-extra');
-  if (!extra) return;
-  if (!r.ok) { extra.innerHTML = ''; return; }
-  const rows = [
-    ['Modelo',   r.data.ModelName   || r.data.modelName  || '—'],
-    ['Serial',   r.data.SerialNumber|| r.data.serial      || '—'],
-    ['Firmware', r.data.SoftVersion || r.data.firmware    || '—'],
-  ];
-  extra.innerHTML = rows.map(([k,v]) =>
-    `<tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">${k}</td>
-         <td style="padding:8px 14px;font-family:var(--mono);font-size:11px">${v}</td></tr>`
-  ).join('');
+// ── FTP ───────────────────────────────────────────────────────────────────────
+var ftpSelectedPresets = new Set();
+
+function ftpTogglePreset(el) {
+  var slot = parseInt(el.dataset.slot);
+  if (ftpSelectedPresets.has(slot)) {
+    ftpSelectedPresets.delete(slot);
+    el.style.borderColor = 'var(--border2)';
+    el.style.color = 'var(--text2)';
+    el.style.background = 'var(--s2)';
+  } else {
+    ftpSelectedPresets.add(slot);
+    el.style.borderColor = 'var(--accent)';
+    el.style.color = 'var(--accent)';
+    el.style.background = 'rgba(0,200,255,.08)';
+  }
 }
 
-function imgSlider(label, param, min, max, def) {
-  const id = 'sl-'+param;
-  return `<div class="img-param">
-    <div class="ip-hd"><span class="ip-name">${label}</span><span class="ip-val" id="v-${id}">${def}</span></div>
-    <input type="range" class="islider" id="${id}" min="${min}" max="${max}" value="${def}"
-      oninput="document.getElementById('v-${id}').textContent=this.value"
-      onchange="imgSet('${param}',this.value)">
-  </div>`;
+function ftpLoad() {
+  var st = document.getElementById('ftp-status');
+  if (st) st.textContent = 'Leyendo configuracion de la camara...';
+  POST('/' + currentCamId + '/ftp/get').then(function(r) {
+    if (!r.ok) { if (st) st.textContent = 'No se pudo leer: ' + r.error; return; }
+    var d = r.data;
+    // Map inquiry response keys to form fields
+    var map = {
+      'ftp-server':  d.FtpServer  || d.ftpserver  || '',
+      'ftp-port':    d.FtpPort    || d.ftpport    || '21',
+      'ftp-user':    d.FtpUser    || d.ftpuser    || '',
+      'ftp-dir':     d.FtpDir     || d.ftpdir     || '/',
+      'ftp-prefix':  d.FtpFilenamePrefix || d.FtpPrefix || '',
+    };
+    Object.keys(map).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && map[id]) el.value = map[id];
+    });
+    var passiveEl = document.getElementById('ftp-passive');
+    if (passiveEl && (d.FtpPassiveMode !== undefined)) passiveEl.value = d.FtpPassiveMode;
+    if (st) st.textContent = 'Configuracion cargada OK';
+    setTimeout(function() { if (st) st.textContent = ''; }, 2000);
+  });
 }
 
-// ── PTZ actions ───────────────────────────────────────────────────────────────
+function ftpSave() {
+  var params = {
+    FtpServer:       document.getElementById('ftp-server').value.trim(),
+    FtpPort:         document.getElementById('ftp-port').value.trim() || '21',
+    FtpUser:         document.getElementById('ftp-user').value.trim(),
+    FtpPasswd:       document.getElementById('ftp-pass').value,
+    FtpDir:          document.getElementById('ftp-dir').value.trim() || '/',
+    FtpFilenamePrefix: document.getElementById('ftp-prefix').value.trim(),
+    FtpPassiveMode:  document.getElementById('ftp-passive').value,
+    FtpImageSize:    document.getElementById('ftp-imgsize').value,
+    FtpNotification: '1'  // enable FTP client
+  };
+  if (!params.FtpServer) { toast('Introduce la IP del servidor FTP', 'err'); return; }
+  if (!params.FtpUser)   { toast('Introduce el usuario FTP', 'err'); return; }
+
+  POST('/' + currentCamId + '/ftp/set', { params: params }).then(function(r) {
+    if (r.ok) {
+      toast('Configuracion FTP guardada en la camara');
+      document.getElementById('ftp-pass').value = '';
+      var st = document.getElementById('ftp-status');
+      if (st) { st.textContent = 'Guardado OK'; setTimeout(function(){ st.textContent=''; }, 2000); }
+    } else toast('Error: ' + r.error, 'err');
+  });
+}
+
+function ftpTest() {
+  var st = document.getElementById('ftp-status');
+  if (st) st.textContent = 'Enviando foto de prueba...';
+  POST('/' + currentCamId + '/ftp/test').then(function(r) {
+    if (r.ok) {
+      toast('Foto de prueba enviada al servidor FTP');
+      if (st) { st.textContent = 'Test OK — revisa el directorio FTP'; setTimeout(function(){ st.textContent=''; }, 4000); }
+    } else {
+      toast('Error FTP: ' + r.error, 'err');
+      if (st) st.textContent = 'Error: ' + r.error;
+    }
+  });
+}
+
+function ftpPresetSingle() {
+  // Trigger FTP from current position (no preset move)
+  ftpTest();
+}
+
+function ftpPatrol() {
+  var slots = Array.from(ftpSelectedPresets).sort(function(a,b){return a-b;});
+  if (!slots.length) { toast('Selecciona al menos un preset', 'err'); return; }
+  var delay = parseInt(document.getElementById('ftp-delay').value);
+  var st    = document.getElementById('ftp-patrol-status');
+  if (st) st.textContent = 'Patrulla iniciada: ' + slots.length + ' posiciones (retardo ' + (delay/1000).toFixed(1) + 's cada una)...';
+
+  POST('/' + currentCamId + '/ftp/patrol', { slots: slots, delay: delay }).then(function(r) {
+    if (r.ok) {
+      toast(r.message || 'Patrulla FTP en curso');
+      // Estimated total time
+      var estimatedMs = slots.length * (delay + 500);
+      var estimatedMin = Math.ceil(estimatedMs / 60000);
+      if (st) st.textContent = 'En curso... tiempo estimado: ~' + (estimatedMs < 60000 ? Math.ceil(estimatedMs/1000) + 's' : estimatedMin + 'min');
+    } else {
+      toast('Error: ' + r.error, 'err');
+      if (st) st.textContent = 'Error: ' + r.error;
+    }
+  });
+}
+
+// ── Advanced config ───────────────────────────────────────────────────────────
+var advMotionFields = ['MotionDetection','MotionDetectionSensitivity'];
+var advAlarmFields  = ['AlarmOut1','AlarmOut2','AlarmOutDuration'];
+var advStreamFields = ['VideoFormat','BitRate','JPEGQuality','Multicast','MulticastAddress'];
+var advAudioFields  = ['AudioInput','AudioInputVolume'];
+var advDateFields   = ['NTPSync','NTPServer','TimeZone'];
+var advPtzFields    = ['DigitalZoom','PanMaxSpeed','TiltMaxSpeed'];
+
+function advLoad(section, fields) {
+  POST('/' + currentCamId + '/config/get', { section: section }).then(function(r) {
+    if (!r.ok) { toast('Error leyendo ' + section + ': ' + r.error, 'err'); return; }
+    var d = r.data;
+    Object.keys(d).forEach(function(k) {
+      var el = document.getElementById('adv-' + k);
+      if (!el) return;
+      if (el.tagName === 'SELECT') el.value = d[k];
+      else if (el.type === 'range') {
+        el.value = d[k];
+        var vEl = document.getElementById('v-adv-' + k.substring(0,2).toUpperCase() + k.substring(2,4));
+        if (!vEl) vEl = document.getElementById('v-adv-' + k);
+        if (vEl) vEl.textContent = d[k];
+      } else el.value = d[k];
+    });
+    toast(section + ' cargado');
+  });
+}
+
+function advSet(endpoint, param, value) {
+  var p = {}; p[param] = value;
+  POST('/' + currentCamId + '/config/set', { endpoint: endpoint, params: p }).then(function(r) {
+    if (r.ok) toast(param + ' = ' + value);
+    else toast('Error: ' + r.error, 'err');
+  });
+}
+
+function advSyncTime() {
+  var now = new Date();
+  var params = {
+    Year:   now.getFullYear(),
+    Month:  now.getMonth() + 1,
+    Day:    now.getDate(),
+    Hour:   now.getHours(),
+    Minute: now.getMinutes(),
+    Second: now.getSeconds()
+  };
+  POST('/' + currentCamId + '/config/set', { endpoint: '/command/datetime.cgi', params: params }).then(function(r) {
+    if (r.ok) toast('Hora sincronizada: ' + now.toLocaleTimeString());
+    else toast('Error: ' + r.error, 'err');
+  });
+}
+
+function rawCgi() {
+  var endpoint = document.getElementById('raw-endpoint').value.trim();
+  var paramsStr= document.getElementById('raw-params').value.trim();
+  var result   = document.getElementById('raw-result');
+  if (!endpoint) { toast('Introduce el endpoint', 'err'); return; }
+
+  var params = {};
+  if (paramsStr) {
+    paramsStr.split('&').forEach(function(pair) {
+      var parts = pair.split('=');
+      if (parts.length === 2) params[parts[0]] = parts[1];
+    });
+  }
+
+  result.style.color = 'var(--text2)';
+  result.textContent = 'Enviando...';
+
+  POST('/' + currentCamId + '/config/set', { endpoint: endpoint, params: params }).then(function(r) {
+    if (r.ok) {
+      result.style.color = 'var(--ok)';
+      result.textContent = r.raw || 'OK (sin respuesta de texto)';
+    } else {
+      result.style.color = 'var(--err)';
+      result.textContent = 'ERROR: ' + r.error;
+    }
+  });
+}
+
+// ── Backup ────────────────────────────────────────────────────────────────────
+function backupCreate() {
+  var st = document.getElementById('backup-create-status');
+  if (st) st.textContent = 'Leyendo configuracion de la camara... esto puede tardar unos segundos.';
+  POST('/' + currentCamId + '/backup/create').then(function(r) {
+    if (r.ok) {
+      toast('Backup creado: ' + r.filename);
+      if (st) st.textContent = 'Backup creado: ' + r.filename + ' — ' + new Date(r.backup.meta.ts).toLocaleString();
+      backupListLoad();
+    } else {
+      toast('Error: ' + r.error, 'err');
+      if (st) st.textContent = 'Error: ' + r.error;
+    }
+  });
+}
+
+function backupListLoad() {
+  apiCall('GET', '/' + currentCamId + '/backup/list').then(function(r) {
+    var wrap    = document.getElementById('backup-list-wrap');
+    var sel     = document.getElementById('restore-select');
+    if (!wrap) return;
+    if (!r.ok || !r.backups.length) {
+      wrap.innerHTML = '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--text3)">Sin backups guardados</div>';
+      if (sel) sel.innerHTML = '<option value="">-- Sin backups --</option>';
+      return;
+    }
+    var rows = r.backups.map(function(b) {
+      var d = new Date(b.ts).toLocaleString();
+      return '<tr>'
+        + '<td style="padding:8px 14px;font-family:var(--mono);font-size:10px;color:var(--text2)">' + d + '</td>'
+        + '<td style="padding:8px 14px;font-family:var(--mono);font-size:10px;color:var(--text)">' + esc(b.camName) + '</td>'
+        + '<td style="padding:8px 14px">'
+        + '<a href="/api/backup/download/' + encodeURIComponent(b.filename) + '" download'
+        + ' style="font-family:var(--mono);font-size:9px;color:var(--accent);text-decoration:none;margin-right:10px">&#x2B73; Descargar</a>'
+        + '<button onclick="backupDelete(\'' + b.filename + '\')"'
+        + ' style="background:none;border:none;color:var(--err);font-family:var(--mono);font-size:9px;cursor:pointer">&#x2715; Borrar</button>'
+        + '</td></tr>';
+    }).join('');
+    wrap.innerHTML = '<table style="width:100%;border-collapse:collapse">'
+      + '<thead><tr>'
+      + '<th style="padding:8px 14px;text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);background:var(--s2);border-bottom:1px solid var(--border)">Fecha</th>'
+      + '<th style="padding:8px 14px;text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);background:var(--s2);border-bottom:1px solid var(--border)">Camara</th>'
+      + '<th style="padding:8px 14px;background:var(--s2);border-bottom:1px solid var(--border)"></th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table>';
+
+    if (sel) {
+      sel.innerHTML = '<option value="">-- Selecciona --</option>'
+        + r.backups.map(function(b) {
+            return '<option value="' + b.filename + '">' + new Date(b.ts).toLocaleString() + '</option>';
+          }).join('');
+    }
+  });
+}
+
+function backupDelete(filename) {
+  if (!confirm('Borrar backup "' + filename + '"?')) return;
+  apiCall('DELETE', '/backup/' + encodeURIComponent(filename)).then(function(r) {
+    if (r.ok) { toast('Backup borrado', 'warn'); backupListLoad(); }
+    else toast('Error: ' + r.error, 'err');
+  });
+}
+
+function backupRestore() {
+  var filename = document.getElementById('restore-select') && document.getElementById('restore-select').value;
+  if (!filename) { toast('Selecciona un backup', 'err'); return; }
+  if (!confirm('Restaurar configuracion desde "' + filename + '"?\n\nNOTA: Los parametros de red NO se restauraran.')) return;
+  var st = document.getElementById('restore-status');
+  if (st) st.textContent = 'Aplicando configuracion...';
+  POST('/' + currentCamId + '/backup/restore', { filename: filename }).then(function(r) {
+    if (r.ok) {
+      toast('Configuracion restaurada');
+      var summary = Object.entries(r.results).map(function(e){return e[0]+': '+e[1];}).join(', ');
+      if (st) st.textContent = 'Restaurado OK — ' + summary;
+    } else {
+      toast('Error: ' + r.error, 'err');
+      if (st) st.textContent = 'Error: ' + r.error;
+    }
+  });
+}
+
+function backupImport() {
+  var fileInput = document.getElementById('backup-import-file');
+  if (!fileInput || !fileInput.files.length) { toast('Selecciona un archivo JSON', 'err'); return; }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var backup = JSON.parse(e.target.result);
+      POST('/' + currentCamId + '/backup/import', { backup: backup }).then(function(r) {
+        if (r.ok) { toast('Backup importado: ' + r.filename); backupListLoad(); }
+        else toast('Error importando: ' + r.error, 'err');
+      });
+    } catch(ex) { toast('JSON invalido: ' + ex.message, 'err'); }
+  };
+  reader.readAsText(fileInput.files[0]);
+}
+
+// ── Generic section loader ────────────────────────────────────────────────────
+// Reads camera config section and populates fields with id prefix "section-FieldName"
+function sectionLoad(section) {
+  var endpoint = section === 'snmp' ? '/'+section+'/get' : '/'+section+'/get';
+  POST('/' + currentCamId + '/' + section + '/get').then(function(r) {
+    if (!r.ok) return;
+    var d = r.data;
+    Object.keys(d).forEach(function(k) {
+      // Try various prefix conventions used across tabs
+      ['smtp-','ab-','si-','ao-','im-','tour-','sch-','ipf-','snmp-','bw-','pppoe-','trig-'].forEach(function(pfx) {
+        var el = document.getElementById(pfx + k);
+        if (!el) return;
+        if (el.tagName === 'SELECT') { if (d[k]) el.value = d[k]; }
+        else if (el.type === 'checkbox') el.checked = (d[k] === 'on' || d[k] === '1' || d[k] === 'true');
+        else el.value = d[k] || '';
+      });
+    });
+  });
+}
+
+// ── Helper builders ───────────────────────────────────────────────────────────
+function triggerRow(label, id) {
+  return '<div style="margin-bottom:14px;padding:12px;background:var(--s2);border:1px solid var(--border);border-radius:3px">'
+    + '<div style="font-family:var(--mono);font-size:10px;color:var(--text);margin-bottom:10px">'+label+'</div>'
+    + '<div style="display:flex;gap:20px;flex-wrap:wrap">'
+    + trigCheck(id,'Ftp','FTP')
+    + trigCheck(id,'Smtp','Email SMTP')
+    + trigCheck(id,'Memory','Grabar CF')
+    + trigCheck(id,'AlarmOut1','Alarma Out 1')
+    + trigCheck(id,'AlarmOut2','Alarma Out 2')
+    + '</div></div>';
+}
+function trigCheck(base, suffix, label) {
+  var id = 'trig-'+base+suffix;
+  return '<label style="display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--text2);cursor:pointer">'
+    + '<input type="checkbox" id="'+id+'" style="accent-color:var(--accent)"> '+label+'</label>';
+}
+
+function scheduleGrid() {
+  var days = ['Lun','Mar','Mie','Jue','Vie','Sab','Dom'];
+  var html = '<div style="overflow-x:auto;margin-top:16px"><table style="border-collapse:collapse;font-family:var(--mono);font-size:9px">'
+    + '<thead><tr><th style="padding:4px 8px;color:var(--text3);text-align:left">Hora</th>';
+  days.forEach(function(d) { html += '<th style="padding:4px 8px;color:var(--text2);min-width:40px">'+d+'</th>'; });
+  html += '</tr></thead><tbody>';
+  for (var h = 0; h < 24; h++) {
+    html += '<tr><td style="padding:3px 8px;color:var(--text3)">'+(h<10?'0':'')+h+':00</td>';
+    days.forEach(function(d, di) {
+      var id = 'sch-h'+h+'d'+di;
+      html += '<td style="padding:3px 8px;text-align:center">'
+        + '<input type="checkbox" id="'+id+'" style="accent-color:var(--accent);cursor:pointer">'
+        + '</td>';
+    });
+    html += '</tr>';
+  }
+  html += '</tbody></table></div>';
+  return html;
+}
+
+// ── SMTP functions ────────────────────────────────────────────────────────────
+function smtpSave() {
+  var params = {
+    SmtpServer:       getVal('smtp-SmtpServer'),
+    SmtpPort:         getVal('smtp-SmtpPort') || '25',
+    SmtpSsl:          getVal('smtp-SmtpSsl'),
+    SmtpAuth:         getVal('smtp-SmtpAuth'),
+    SmtpUser:         getVal('smtp-SmtpUser'),
+    SmtpPasswd:       getVal('smtp-SmtpPasswd'),
+    SmtpFrom:         getVal('smtp-SmtpFrom'),
+    SmtpTo:           getVal('smtp-SmtpTo'),
+    SmtpSubject:      getVal('smtp-SmtpSubject'),
+    SmtpBody:         getVal('smtp-SmtpBody'),
+    SmtpAttachImage:  getVal('smtp-SmtpAttachImage'),
+    SmtpFileSuffix:   getVal('smtp-SmtpFileSuffix'),
+    SmtpPreAlarm:     getVal('smtp-SmtpPreAlarm'),
+    SmtpPostAlarm:    getVal('smtp-SmtpPostAlarm')
+  };
+  if (!params.SmtpServer) { toast('Introduce el servidor SMTP', 'err'); return; }
+  POST('/' + currentCamId + '/smtp/set', { params: params }).then(function(r) {
+    var st = document.getElementById('smtp-status');
+    if (r.ok) { toast('Config SMTP guardada'); if (st) { st.textContent='OK'; setTimeout(function(){st.textContent='';},2000); } }
+    else { toast('Error: '+r.error,'err'); if (st) st.textContent='Error: '+r.error; }
+  });
+}
+function smtpTest() {
+  var st = document.getElementById('smtp-status');
+  if (st) st.textContent = 'Enviando email de prueba...';
+  POST('/' + currentCamId + '/smtp/test').then(function(r) {
+    if (r.ok) { toast('Email de prueba enviado'); if (st) { st.textContent='Test OK'; setTimeout(function(){st.textContent='';},3000); } }
+    else { toast('Error: '+r.error,'err'); if (st) st.textContent='Error: '+r.error; }
+  });
+}
+
+// ── Alarm Buffer ──────────────────────────────────────────────────────────────
+function alarmBufSave() {
+  POST('/' + currentCamId + '/alarmbuffer/set', { params: {
+    PreAlarmImage:  getVal('ab-PreAlarmImage'),
+    PostAlarmImage: getVal('ab-PostAlarmImage'),
+    AlarmInterval:  getVal('ab-AlarmInterval')
+  }}).then(function(r) {
+    if (r.ok) toast('Buffer de alarma guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Sensor Input ──────────────────────────────────────────────────────────────
+function sensorInSave() {
+  POST('/' + currentCamId + '/sensorin/set', { params: {
+    SensorInMode:   getVal('si-SensorInMode'),
+    SensorInAction: getVal('si-SensorInAction')
+  }}).then(function(r) {
+    if (r.ok) toast('Sensor de entrada guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Image Memory ──────────────────────────────────────────────────────────────
+function imageMemSave() {
+  POST('/' + currentCamId + '/imagememory/set', { params: {
+    ImageMemory:         getVal('im-ImageMemory'),
+    ImageMemoryInterval: getVal('im-ImageMemoryInterval'),
+    ImageMemoryDest:     getVal('im-ImageMemoryDest')
+  }}).then(function(r) {
+    if (r.ok) toast('Memoria de imagen guardada'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Triggers ──────────────────────────────────────────────────────────────────
+function triggerSave() {
+  var triggers = ['MotionDetectTrigger','SensorInTrigger','AlarmTrigger','PeriodicTrigger'];
+  var actions  = ['Ftp','Smtp','Memory','AlarmOut1','AlarmOut2'];
+  var params   = {};
+  triggers.forEach(function(trig) {
+    actions.forEach(function(act) {
+      var el = document.getElementById('trig-'+trig+act);
+      if (el) params[trig+act] = el.checked ? 'on' : 'off';
+    });
+  });
+  POST('/' + currentCamId + '/trigger/set', { params: params }).then(function(r) {
+    if (r.ok) toast('Triggers guardados'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Tour ──────────────────────────────────────────────────────────────────────
+function tourSave() {
+  POST('/' + currentCamId + '/tour/set', { params: {
+    TourMode:     getVal('tour-TourMode'),
+    TourInterval: getVal('tour-TourInterval')
+  }}).then(function(r) {
+    if (r.ok) toast('Tour guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Schedule ──────────────────────────────────────────────────────────────────
+function scheduleSave() {
+  var params = { ScheduleMode: getVal('sch-ScheduleMode') };
+  // Encode schedule as bitmap: each day has a 24-bit value (1 bit per hour)
+  for (var di = 0; di < 7; di++) {
+    var bits = 0;
+    for (var h = 0; h < 24; h++) {
+      var el = document.getElementById('sch-h'+h+'d'+di);
+      if (el && el.checked) bits |= (1 << h);
+    }
+    params['ScheduleDay'+(di+1)] = bits.toString();
+  }
+  POST('/' + currentCamId + '/schedule/set', { params: params }).then(function(r) {
+    if (r.ok) toast('Horario guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+function scheduleSelectAll() {
+  document.querySelectorAll('[id^="sch-h"]').forEach(function(el) { if (el.type==='checkbox') el.checked=true; });
+}
+function scheduleSelectNone() {
+  document.querySelectorAll('[id^="sch-h"]').forEach(function(el) { if (el.type==='checkbox') el.checked=false; });
+}
+
+// ── Users ─────────────────────────────────────────────────────────────────────
+function usersLoad() {
+  POST('/' + currentCamId + '/users/get').then(function(r) {
+    var wrap = document.getElementById('users-list');
+    if (!wrap) return;
+    if (!r.ok) { wrap.innerHTML = '<div style="padding:14px;font-family:var(--mono);font-size:10px;color:var(--err)">Error: '+r.error+'</div>'; return; }
+    var d = r.data;
+    var users = [];
+    // Parse inquiry response — user entries come as UserName1, UserLevel1, etc.
+    for (var i = 1; i <= 10; i++) {
+      if (d['UserName'+i]) users.push({ name: d['UserName'+i], level: d['UserLevel'+i]||'view', idx: i });
+    }
+    if (!users.length) { wrap.innerHTML = '<div style="padding:14px;font-family:var(--mono);font-size:10px;color:var(--text3)">No se encontraron usuarios adicionales</div>'; return; }
+    wrap.innerHTML = '<table style="width:100%;border-collapse:collapse">'
+      + users.map(function(u) {
+          return '<tr style="border-bottom:1px solid var(--border)">'
+            + '<td style="padding:9px 14px;font-family:var(--mono);font-size:11px">'+esc(u.name)+'</td>'
+            + '<td style="padding:9px 14px;font-family:var(--mono);font-size:10px;color:var(--text2)">'+esc(u.level)+'</td>'
+            + '<td style="padding:9px 14px">'
+            + '<button onclick="userEdit(\''+esc(u.name)+'\',\''+esc(u.level)+'\')"'
+            + ' style="background:none;border:none;color:var(--accent);font-family:var(--mono);font-size:9px;cursor:pointer;margin-right:10px">Editar</button>'
+            + '</td></tr>';
+        }).join('')
+      + '</table>';
+  });
+}
+function userEdit(name, level) {
+  var nEl = document.getElementById('user-name');
+  var lEl = document.getElementById('user-level');
+  if (nEl) nEl.value = name;
+  if (lEl) lEl.value = level;
+}
+function userSave() {
+  var name  = getVal('user-name');
+  var pass  = getVal('user-pass');
+  var level = getVal('user-level');
+  if (!name) { toast('Introduce el nombre de usuario', 'err'); return; }
+  POST('/' + currentCamId + '/users/set', { params: { UserName: name, UserPass: pass, UserLevel: level } }).then(function(r) {
+    var st = document.getElementById('user-status');
+    if (r.ok) { toast('Usuario guardado'); usersLoad(); if (st) { st.textContent='OK'; setTimeout(function(){st.textContent='';},2000); } }
+    else { toast('Error: '+r.error,'err'); if (st) st.textContent='Error: '+r.error; }
+  });
+}
+function userDelete() {
+  var name = getVal('user-name');
+  if (!name) { toast('Introduce el nombre de usuario a eliminar', 'err'); return; }
+  if (!confirm('Eliminar usuario "'+name+'"?')) return;
+  POST('/' + currentCamId + '/users/set', { params: { UserName: name, UserDelete: '1' } }).then(function(r) {
+    if (r.ok) { toast('Usuario eliminado', 'warn'); usersLoad(); }
+    else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── IP Filter ─────────────────────────────────────────────────────────────────
+function ipFilterSave() {
+  POST('/' + currentCamId + '/ipfilter/set', { params: {
+    IpFilterMode:  getVal('ipf-IpFilterMode'),
+    IpFilter1:     getVal('ipf-IpFilter1'),
+    IpFilterMask1: getVal('ipf-IpFilterMask1'),
+    IpFilter2:     getVal('ipf-IpFilter2'),
+    IpFilterMask2: getVal('ipf-IpFilterMask2')
+  }}).then(function(r) {
+    if (r.ok) toast('Filtros IP guardados'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── SNMP ──────────────────────────────────────────────────────────────────────
+function snmpSave() {
+  POST('/' + currentCamId + '/snmp/set', { params: {
+    ReadCommunity:  getVal('snmp-ReadCommunity'),
+    WriteCommunity: getVal('snmp-WriteCommunity'),
+    TrapHost:       getVal('snmp-TrapHost'),
+    sysLocation:    getVal('snmp-sysLocation'),
+    sysContact:     getVal('snmp-sysContact')
+  }}).then(function(r) {
+    if (r.ok) toast('SNMP guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Bandwidth ─────────────────────────────────────────────────────────────────
+function bwSave() {
+  POST('/' + currentCamId + '/bandwidth/set', { params: {
+    BandwidthControl: getVal('bw-BandwidthControl')
+  }}).then(function(r) {
+    if (r.ok) toast('Bandwidth guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── PPPoE ─────────────────────────────────────────────────────────────────────
+function pppoeSave() {
+  POST('/' + currentCamId + '/pppoe/set', { params: {
+    PPPoE:       getVal('pppoe-PPPoE'),
+    PPPoEUser:   getVal('pppoe-PPPoEUser'),
+    PPPoEPasswd: getVal('pppoe-PPPoEPasswd')
+  }}).then(function(r) {
+    if (r.ok) toast('PPPoE guardado'); else toast('Error: '+r.error,'err');
+  });
+}
+
+// ── Utility ───────────────────────────────────────────────────────────────────
+function getVal(id) {
+  var el = document.getElementById(id);
+  if (!el) return '';
+  if (el.type === 'checkbox') return el.checked ? 'on' : 'off';
+  return el.value || '';
+}
+
+function loadSysInfo() {
+  POST('/' + currentCamId + '/inquiry/system').then(function(r) {
+    var extra = document.getElementById('sys-extra');
+    if (!extra || !r.ok) return;
+    [['Modelo', r.data.ModelName || '&mdash;'], ['Serial', r.data.SerialNumber || '&mdash;'], ['Firmware', r.data.SoftVersion || '&mdash;']].forEach(function(row) {
+      var tr = '<tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">' + row[0] + '</td>'
+        + '<td style="padding:8px 14px;font-family:var(--mono);font-size:11px">' + row[1] + '</td></tr>';
+      extra.innerHTML += tr;
+    });
+  });
+}
+
+// ── PTZ ───────────────────────────────────────────────────────────────────────
 function mv(pan, tilt, zoom) {
-  const spd = parseInt(document.getElementById('ptz-speed')?.value || 3);
-  const send = () => POST(`/${currentCamId}/ptz/move`, { pan: pan*spd, tilt: tilt*spd, zoom: zoom*spd });
+  var spd = parseInt((document.getElementById('ptz-speed') || {value:'3'}).value);
+  function send() { POST('/' + currentCamId + '/ptz/move', { pan: pan*spd, tilt: tilt*spd, zoom: zoom*spd }); }
   send();
   moveInterval = setInterval(send, 400);
 }
-function ms() { clearInterval(moveInterval); POST(`/${currentCamId}/ptz/stop`); }
-async function ptzHome() {
-  await POST(`/${currentCamId}/ptz/home`);
-  toast('Posicion HOME');
-}
-async function ptzSave(e, slot) {
+function ms() { clearInterval(moveInterval); POST('/' + currentCamId + '/ptz/stop'); }
+function ptzHome() { POST('/' + currentCamId + '/ptz/home').then(function() { toast('Posicion HOME'); }); }
+function ptzSave(e, slot) {
   e.stopPropagation();
-  const name = prompt(`Nombre para preset ${slot}:`, `Pos ${slot}`);
+  var name = prompt('Nombre para preset ' + slot + ':', 'Pos ' + slot);
   if (name === null) return;
-  const r = await POST(`/${currentCamId}/ptz/preset/save`, { slot, name });
-  if (r.ok) {
-    if (!presets[currentCamId]) presets[currentCamId] = {};
-    presets[currentCamId][slot] = { name };
-    toast(`Preset ${slot} guardado`);
-    renderCtrlContent('ptz');
-  } else toast(r.error, 'err');
+  POST('/' + currentCamId + '/ptz/preset/save', { slot: slot, name: name }).then(function(r) {
+    if (r.ok) {
+      if (!presets[currentCamId]) presets[currentCamId] = {};
+      presets[currentCamId][slot] = { name: name };
+      toast('Preset ' + slot + ' guardado');
+      renderCtrlContent('ptz');
+    } else toast(r.error, 'err');
+  });
 }
-async function ptzRecall(slot) {
-  if (!presets[currentCamId]?.[slot]) return;
-  const r = await POST(`/${currentCamId}/ptz/preset/recall`, { slot });
-  if (r.ok) toast(`Preset ${slot}`);
-  else toast(r.error, 'err');
+function ptzRecall(slot) {
+  if (!presets[currentCamId] || !presets[currentCamId][slot]) return;
+  POST('/' + currentCamId + '/ptz/preset/recall', { slot: slot }).then(function(r) {
+    if (r.ok) toast('Preset ' + slot); else toast(r.error, 'err');
+  });
 }
 
-// ── Image & network ───────────────────────────────────────────────────────────
-async function imgSet(param, value) {
-  const r = await POST(`/${currentCamId}/image/set`, { params: { [param]: value } });
-  if (r.ok) toast(`${param} → ${value}`);
-  else toast(r.error, 'err');
+// ── Image & Network ───────────────────────────────────────────────────────────
+function imgSet(param, value) {
+  var p = {}; p[param] = value;
+  POST('/' + currentCamId + '/image/set', { params: p }).then(function(r) {
+    if (r.ok) toast(param + ' cambiado'); else toast(r.error, 'err');
+  });
 }
-async function applyNet() {
+function applyNet() {
   if (!confirm('Aplicar nueva configuracion de red? La camara se reiniciara.')) return;
-  const params = {
+  var params = {
     IPAddress: document.getElementById('n-ip').value,
     SubnetMask: document.getElementById('n-mask').value,
     DefaultGateway: document.getElementById('n-gw').value,
     DNS1: document.getElementById('n-dns1').value,
     DNS2: document.getElementById('n-dns2').value,
-    DHCPMode: document.getElementById('n-mode').value,
+    DHCPMode: document.getElementById('n-mode').value
   };
-  const r = await POST(`/${currentCamId}/network/set`, { params });
-  if (r.ok) toast('Red aplicada. Reiniciando...', 'warn');
-  else toast(r.error, 'err');
+  POST('/' + currentCamId + '/network/set', { params: params }).then(function(r) {
+    if (r.ok) toast('Red aplicada. Reiniciando...', 'warn'); else toast(r.error, 'err');
+  });
 }
-async function applyPorts() {
-  const params = {
+function applyPorts() {
+  var params = {
     HTTPPort: document.getElementById('n-http').value,
     RTSPPort: document.getElementById('n-rtsp').value,
     NTPServer: document.getElementById('n-ntp').value,
-    HostName: document.getElementById('n-host').value,
+    HostName:  document.getElementById('n-host').value
   };
-  const r = await POST(`/${currentCamId}/network/set`, { params });
-  if (r.ok) toast('Puertos actualizados');
-  else toast(r.error, 'err');
+  POST('/' + currentCamId + '/network/set', { params: params }).then(function(r) {
+    if (r.ok) toast('Puertos actualizados'); else toast(r.error, 'err');
+  });
 }
-async function sysAction(action) {
-  if (!confirm(`Confirmar: ${action}?`)) return;
-  await POST(`/${currentCamId}/image/set`, { params: { [action]: '1' } });
-  toast('Comando enviado', 'warn');
+function sysAction(action) {
+  if (!confirm('Confirmar: ' + action + '?')) return;
+  var p = {}; p[action] = '1';
+  POST('/' + currentCamId + '/image/set', { params: p }).then(function() { toast('Comando enviado', 'warn'); });
 }
-
-// ── Snapshot ──────────────────────────────────────────────────────────────────
 function refreshCtrlSnap() {
-  const box = document.getElementById('ctrl-preview');
+  var box = document.getElementById('ctrl-preview');
   if (!box) return;
-  const img = new Image();
-  img.src = `/api/${currentCamId}/snapshot?t=${Date.now()}`;
-  img.onload = () => { box.innerHTML = '<div class="live-tag">LIVE</div>'; box.appendChild(img); img.style.width='100%'; };
-  img.onerror = () => { box.innerHTML = '<div class="preview-placeholder">Sin senal de video</div>'; };
+  var img = new Image();
+  img.src = '/api/' + currentCamId + '/snapshot?t=' + Date.now();
+  img.onload  = function() { box.innerHTML = '<div class="live-tag">LIVE</div>'; box.appendChild(img); img.style.width = '100%'; };
+  img.onerror = function() { box.innerHTML = '<div class="preview-placeholder">Sin senal de video</div>'; };
 }
 
 // ── Camera CRUD ───────────────────────────────────────────────────────────────
@@ -824,103 +2035,84 @@ function openAddModal() {
   editingCamId = null;
   document.getElementById('modal-title').textContent = 'Añadir camara';
   document.getElementById('m-name').value = '';
-  document.getElementById('m-ip').value = '';
+  document.getElementById('m-ip').value   = '';
   document.getElementById('m-user').value = 'admin';
   document.getElementById('m-pass').value = '';
   document.getElementById('modal-add').classList.add('open');
 }
 function openEditModal() {
-  const c = cameras[currentCamId];
+  var c = cameras[currentCamId];
   editingCamId = currentCamId;
   document.getElementById('modal-title').textContent = 'Editar camara';
   document.getElementById('m-name').value = c.name;
-  document.getElementById('m-ip').value = c.ip;
+  document.getElementById('m-ip').value   = c.ip;
   document.getElementById('m-user').value = c.user || 'admin';
   document.getElementById('m-pass').value = '';
   document.getElementById('modal-add').classList.add('open');
 }
 function closeModal() { document.getElementById('modal-add').classList.remove('open'); }
-
-async function saveCamera() {
-  const data = {
+function saveCamera() {
+  var data = {
     name: document.getElementById('m-name').value.trim(),
     ip:   document.getElementById('m-ip').value.trim(),
     user: document.getElementById('m-user').value.trim(),
-    pass: document.getElementById('m-pass').value,
+    pass: document.getElementById('m-pass').value
   };
   if (!data.name || !data.ip || !data.user) { toast('Rellena todos los campos', 'err'); return; }
-  let r;
-  if (editingCamId) {
-    r = await PUT(`/cameras/${editingCamId}`, data);
-    if (r.ok) toast('Camara actualizada');
-  } else {
-    r = await POST('/cameras', data);
-    if (r.ok) toast('Camara añadida');
-  }
-  if (!r.ok) { toast(r.error, 'err'); return; }
-  closeModal();
-  await loadCameras();
+  var p = editingCamId
+    ? PUT('/cameras/' + editingCamId, data)
+    : POST('/cameras', data);
+  p.then(function(r) {
+    if (!r.ok) { toast(r.error, 'err'); return; }
+    toast(editingCamId ? 'Camara actualizada' : 'Camara añadida');
+    closeModal();
+    loadCameras();
+  });
 }
-
-async function deleteCurrentCam() {
-  const c = cameras[currentCamId];
-  if (!confirm(`Eliminar camara "${c.name}"?`)) return;
-  const r = await DEL(`/cameras/${currentCamId}`);
-  if (r.ok) {
-    toast('Camara eliminada', 'warn');
-    currentCamId = null;
-    await loadCameras();
-    showView('dashboard', document.querySelector('.hbtn'));
-  } else toast(r.error, 'err');
+function deleteCurrentCam() {
+  var c = cameras[currentCamId];
+  if (!confirm('Eliminar camara "' + c.name + '"?')) return;
+  DEL('/cameras/' + currentCamId).then(function(r) {
+    if (r.ok) {
+      toast('Camara eliminada', 'warn');
+      currentCamId = null;
+      loadCameras();
+      showView('dashboard', document.querySelector('.hbtn'));
+    } else toast(r.error, 'err');
+  });
 }
 
 // ── Log ───────────────────────────────────────────────────────────────────────
-async function loadLog() {
-  const r = await GET('/log?limit=200');
-  if (!r.ok) return;
-  logData = r.log;
-  renderLog();
+function loadLog() {
+  GET('/log?limit=200').then(function(r) {
+    if (!r.ok) return;
+    logData = r.log;
+    renderLog();
+  });
 }
-
 function renderLog() {
-  const filter = document.getElementById('log-filter').value;
-  const search = document.getElementById('log-search').value.toLowerCase();
-  const body   = document.getElementById('log-body');
-  const count  = document.getElementById('log-count');
-  let rows = logData;
-  if (filter) rows = rows.filter(e => e.level === filter);
-  if (search) rows = rows.filter(e => (e.msg+e.camId).toLowerCase().includes(search));
+  var filter = document.getElementById('log-filter').value;
+  var search = document.getElementById('log-search').value.toLowerCase();
+  var body   = document.getElementById('log-body');
+  var count  = document.getElementById('log-count');
+  var rows   = logData;
+  if (filter) rows = rows.filter(function(e) { return e.level === filter; });
+  if (search) rows = rows.filter(function(e) { return (e.msg + (e.camId || '')).toLowerCase().indexOf(search) !== -1; });
   count.textContent = rows.length + ' entradas';
-  if (rows.length === 0) {
-    body.innerHTML = `<tr><td colspan="4" class="log-empty">Sin entradas</td></tr>`;
-    return;
-  }
-  body.innerHTML = rows.map(e => {
-    const camName = e.camId && cameras[e.camId] ? cameras[e.camId].name : e.camId || '—';
-    const t = new Date(e.ts).toLocaleTimeString();
-    const d = new Date(e.ts).toLocaleDateString();
-    return `<tr>
-      <td style="white-space:nowrap;color:var(--text2)">${d} ${t}</td>
-      <td class="lv-${e.level}">${e.level}</td>
-      <td style="color:var(--text2)">${esc(camName)}</td>
-      <td>${esc(e.msg)}</td>
-    </tr>`;
+  if (!rows.length) { body.innerHTML = '<tr><td colspan="4" class="log-empty">Sin entradas</td></tr>'; return; }
+  body.innerHTML = rows.map(function(e) {
+    var cn = e.camId && cameras[e.camId] ? cameras[e.camId].name : e.camId || '&mdash;';
+    return '<tr><td style="white-space:nowrap;color:var(--text2)">' + new Date(e.ts).toLocaleDateString() + ' ' + new Date(e.ts).toLocaleTimeString() + '</td>'
+      + '<td class="lv-' + e.level + '">' + e.level + '</td>'
+      + '<td style="color:var(--text2)">' + esc(cn) + '</td>'
+      + '<td>' + esc(e.msg) + '</td></tr>';
   }).join('');
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function timeAgo(iso) {
-  const sec = Math.floor((Date.now() - new Date(iso)) / 1000);
-  if (sec < 60) return 'hace ' + sec + 's';
-  if (sec < 3600) return 'hace ' + Math.floor(sec/60) + 'm';
-  return 'hace ' + Math.floor(sec/3600) + 'h';
-}
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.getElementById('modal-add').addEventListener('click', function(e) { if (e.target === e.currentTarget) closeModal(); });
 
-// Close modal on overlay click
-document.getElementById('modal-add').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-
-init();
+window.addEventListener('load', function() { document.getElementById('login-pass').focus(); });
 </script>
 </body>
 </html>

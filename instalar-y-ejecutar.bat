@@ -1,64 +1,65 @@
 @echo off
-chcp 65001 >nul 2>&1
-title Sony SNC-RZ25P - Panel de Control
+title Sony IPELA - Monitor Multi-Camara v3
+
+set PATH=%PATH%;C:\Program Files\nodejs;%APPDATA%\npm
 
 echo.
 echo  ============================================
-echo   Sony SNC-RZ25P - Panel de Control Moderno
+echo   Sony IPELA - Monitor Multi-Camara v3.0
 echo  ============================================
 echo.
 
-:: Moverse al directorio donde esta el .bat
 cd /d "%~dp0"
 
-:: Verificar Node.js
 node --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo  [ERROR] Node.js no esta instalado.
-    echo.
+    echo  [ERROR] Node.js no encontrado.
     echo  Descargalo desde: https://nodejs.org
-    echo  Instala la version LTS y vuelve a ejecutar este script.
-    echo.
     pause
     exit /b 1
 )
-
 for /f "tokens=*" %%v in ('node --version') do set NODE_VER=%%v
-echo  [OK] Node.js detectado: %NODE_VER%
-echo.
+echo  [OK] Node.js: %NODE_VER%
 
-:: Verificar que exista la carpeta de la app
 if not exist "server.js" (
     echo  [ERROR] No se encontro server.js
-    echo  Asegurate de que el .bat este dentro de la carpeta sony-deploy\
-    echo.
     pause
     exit /b 1
 )
 
-:: Instalar dependencias
-echo  Instalando dependencias (solo la primera vez)...
 cd /d "%~dp0"
-npm install --silent 2>nul
-if %errorlevel% neq 0 (
-    echo.
-    echo  [ERROR] Fallo npm install. Verifica tu conexion a internet.
-    pause
-    exit /b 1
+
+if not exist "node_modules\express" (
+    echo  Instalando dependencias...
+    call npm.cmd install
+    if not exist "node_modules\express" (
+        echo  [ERROR] Fallo npm install.
+        pause
+        exit /b 1
+    )
+    echo  [OK] Dependencias instaladas.
+) else (
+    echo  [OK] Dependencias presentes.
 )
-echo  [OK] Dependencias listas.
+
+echo.
+echo  Primera ejecucion: se pediran dos claves:
+echo    1. Clave maestra  - cifra datos en disco
+echo    2. Contrasena web - para el login en el navegador
+echo.
+echo  Ejecuciones posteriores: solo la clave maestra.
 echo.
 
-:: Abrir navegador tras 2 segundos
-start "" cmd /c "timeout /t 2 >nul && start http://localhost:3000"
+start "" cmd /c "timeout /t 5 >nul && start http://localhost:3000"
 
-:: Iniciar servidor
 echo  --------------------------------------------
-echo   Servidor corriendo en http://localhost:3000
-echo   Cierra esta ventana para detener el servidor
+echo   Servidor en: http://localhost:3000
+echo   Cierra esta ventana para detener
 echo  --------------------------------------------
 echo.
 
 node server.js
 
+echo.
+echo  Servidor detenido.
 pause

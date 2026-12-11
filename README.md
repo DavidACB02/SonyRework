@@ -13,7 +13,10 @@ Funciona como un pequeño servidor Node.js que habla con las cámaras por sus co
 - **Imagen**: brillo, contraste, saturación, nitidez, balance de blancos, fps...
 - **Red**: IP estática o DHCP, máscara, puerta de enlace, DNS y puertos.
 - **Captura** de imagen al momento y registro de eventos.
-- **Seguridad**: las IPs, usuarios y contraseñas de las cámaras se guardan cifrados con **AES-256-GCM**, y el servidor solo escucha en `127.0.0.1`.
+- **FTP y patrullas**: configura el envío de imágenes por FTP y rondas automáticas por presets.
+- **Copias de seguridad** de la configuración de cada cámara: crear, restaurar, importar y exportar.
+- **Configuración avanzada**: acceso por IP, SNMP, multicast y parámetros internos de la cámara.
+- **Seguridad**: el panel pide contraseña de acceso (con bloqueo tras varios intentos fallidos) y las IPs, usuarios y contraseñas de las cámaras se guardan cifrados con **AES-256-GCM**.
 
 ## Tecnologías
 
