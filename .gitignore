@@ -1,0 +1,6 @@
+node_modules/
+cameras.enc
+*.enc
+*.key
+logs/
+backups/

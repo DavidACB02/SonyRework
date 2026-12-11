@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sony IPELA — Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #080a0d;
+  --s1:      #0f1218;
+  --s2:      #151a22;
+  --s3:      #1c2330;
+  --border:  #1e2836;
+  --border2: #28364a;
+  --accent:  #00c8ff;
+  --accent2: #0078aa;
+  --ok:      #00e676;
+  --warn:    #ff9800;
+  --err:     #ff4444;
+  --text:    #cdd8e8;
+  --text2:   #6a7f96;
+  --text3:   #344555;
+  --mono:    'IBM Plex Mono', monospace;
+  --sans:    'IBM Plex Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;display:flex;flex-direction:column}
+
+/* ── Header ── */
+header{
+  height:48px;background:var(--s1);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;z-index:100;
+}
+.logo{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--accent);display:flex;align-items:center;gap:8px}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.logo-sub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.1em;border-left:1px solid var(--border2);padding-left:14px}
+.hspacer{flex:1}
+.hbtn{background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text2);font-family:var(--mono);font-size:10px;padding:5px 12px;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+.hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.hbtn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,200,255,.07)}
+
+/* ── Body layout ── */
+.body{display:flex;flex:1;overflow:hidden}
+
+/* ── Sidebar ── */
+aside{
+  width:220px;background:var(--s1);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;
+}
+.aside-title{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:16px 16px 8px}
+.cam-list{flex:1;overflow-y:auto;padding:0 8px 8px}
+.cam-item{
+  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:3px;
+  cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:3px;
+}
+.cam-item:hover{background:var(--s2)}
+.cam-item.active{background:rgba(0,200,255,.07);border-color:var(--accent2)}
+.cam-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--text3)}
+.cam-dot.online{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.cam-dot.offline{background:var(--err)}
+.cam-info{flex:1;min-width:0}
+.cam-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam-ip{font-family:var(--mono);font-size:9px;color:var(--text2)}
+.cam-latency{font-family:var(--mono);font-size:9px;color:var(--text3);flex-shrink:0}
+.aside-add{padding:10px 8px;border-top:1px solid var(--border)}
+.btn-add{
+  width:100%;padding:8px;background:none;border:1px dashed var(--border2);border-radius:3px;
+  color:var(--text2);font-family:var(--mono);font-size:10px;cursor:pointer;letter-spacing:.06em;transition:all .2s;
+}
+.btn-add:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── Main ── */
+main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+
+/* ── Views ── */
+.view{display:none;flex:1;overflow:hidden}
+.view.active{display:flex;flex-direction:column}
+
+/* ── Dashboard ── */
+.dash-grid{
+  flex:1;overflow-y:auto;padding:20px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-content:start;
+}
+.dash-card{
+  background:var(--s1);border:1px solid var(--border);border-radius:4px;overflow:hidden;
+  cursor:pointer;transition:border-color .2s;
+}
+.dash-card:hover{border-color:var(--accent2)}
+.dash-card.offline{opacity:.7}
+.dash-card-header{
+  padding:10px 14px;background:var(--s2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.dash-card-name{font-size:12px;font-weight:500;flex:1}
+.dash-card-status{font-family:var(--mono);font-size:9px;letter-spacing:.06em}
+.dash-card-status.online{color:var(--ok)}
+.dash-card-status.offline{color:var(--err)}
+.dash-thumb{width:100%;aspect-ratio:16/9;background:#000;object-fit:cover;display:block}
+.dash-thumb-placeholder{width:100%;aspect-ratio:16/9;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--text3);font-family:var(--mono);font-size:10px}
+.dash-card-footer{padding:8px 14px;display:flex;gap:12px}
+.dash-stat{font-family:var(--mono);font-size:9px;color:var(--text2)}
+.dash-stat span{color:var(--text)}
+.dash-empty{
+  grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:60px;color:var(--text3);font-family:var(--mono);font-size:11px;
+}
+
+/* ── Control panel ── */
+.control-wrap{flex:1;overflow-y:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.card-hd{padding:10px 16px;background:var(--s2);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);display:flex;align-items:center;justify-content:space-between}
+.card-bd{padding:18px}
+
+/* PTZ */
+.ptz-wrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.jpad{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px}
+.jbtn{background:var(--s2);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .1s;user-select:none}
+.jbtn:hover{border-color:var(--accent);background:var(--s3)}
+.jbtn:active,.jbtn.pressed{background:rgba(0,200,255,.18)}
+.jcenter{color:var(--accent);font-size:10px;font-family:var(--mono);border-color:var(--accent2)}
+.jempty{border:none;background:none;cursor:default}
+.jempty:hover{border:none;background:none}
+.zoom-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.zbtn{width:50px;height:50px;background:var(--s2);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .1s;user-select:none}
+.zbtn:hover{border-color:var(--accent);color:var(--accent)}
+.zlabel{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.1em}
+.speed-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.speed-row label{font-family:var(--mono);font-size:10px;color:var(--text2)}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.sval{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:14px;text-align:right}
+
+/* Presets */
+.preset-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.pbtn{
+  aspect-ratio:1;background:var(--s2);border:1px solid var(--border2);border-radius:3px;
+  color:var(--text2);font-family:var(--mono);font-size:11px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:all .15s;position:relative;
+}
+.pbtn:hover{border-color:var(--accent);color:var(--accent)}
+.pbtn.set .pnum{color:var(--accent)}
+.pnum{font-size:14px;font-weight:500}
+.pname{font-size:8px;color:var(--text3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
+.psave{position:absolute;top:2px;right:3px;font-size:9px;opacity:0;color:var(--text3);transition:opacity .15s;cursor:pointer}
+.pbtn:hover .psave{opacity:1}
+
+/* Image sliders */
+.img-param{margin-bottom:14px}
+.ip-hd{display:flex;justify-content:space-between;margin-bottom:5px}
+.ip-name{font-family:var(--mono);font-size:10px;color:var(--text2)}
+.ip-val{font-family:var(--mono);font-size:10px;color:var(--accent)}
+input[type=range].islider{width:100%;height:3px;accent-color:var(--accent)}
+select{background:var(--bg);border:1px solid var(--border2);border-radius:2px;padding:6px 10px;color:var(--text);font-family:var(--mono);font-size:11px;outline:none;cursor:pointer;width:100%}
+select:focus{border-color:var(--accent)}
+.net-input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:2px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12px;outline:none;transition:border-color .2s;margin-top:4px}
+.net-input:focus{border-color:var(--accent)}
+.field{margin-bottom:12px}
+.field label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.btn{padding:8px 16px;background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all .2s;letter-spacing:.06em}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#000;font-weight:500}
+.btn-primary:hover{background:#00dfff;border-color:#00dfff;color:#000}
+.btn-sm{padding:4px 10px;font-size:9px}
+.btn-warn{border-color:var(--warn);color:var(--warn)}
+.btn-warn:hover{background:var(--warn);color:#000}
+.btn-err{border-color:var(--err);color:var(--err)}
+.btn-err:hover{background:var(--err);color:#fff}
+
+/* Log view */
+.log-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;padding:20px;gap:12px}
+.log-toolbar{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.log-filter{font-family:var(--mono);font-size:10px}
+.log-table-wrap{flex:1;overflow-y:auto;background:var(--s1);border:1px solid var(--border);border-radius:4px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--s2);padding:8px 14px;text-align:left;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);position:sticky;top:0}
+td{padding:7px 14px;font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border)}
+tr:last-child td{border:none}
+tr:hover td{background:var(--s2)}
+.lv-INFO{color:var(--text2)}
+.lv-WARN{color:var(--warn)}
+.lv-ERR{color:var(--err)}
+.lv-DEBUG{color:var(--text3)}
+.log-empty{text-align:center;padding:40px;color:var(--text3);font-family:var(--mono);font-size:11px}
+
+/* Control header */
+.ctrl-header{padding:12px 20px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ctrl-back{background:none;border:1px solid var(--border2);border-radius:2px;color:var(--text2);font-family:var(--mono);font-size:10px;padding:5px 10px;cursor:pointer;transition:all .2s}
+.ctrl-back:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl-camname{font-size:14px;font-weight:500}
+.ctrl-camip{font-family:var(--mono);font-size:10px;color:var(--text2)}
+.ctrl-status{margin-left:auto;font-family:var(--mono);font-size:10px}
+.ctrl-status.online{color:var(--ok)}
+.ctrl-status.offline{color:var(--err)}
+.ctrl-tabs{display:flex;gap:4px;padding:0 20px;background:var(--s1);border-bottom:1px solid var(--border);flex-shrink:0}
+.ctab{padding:10px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.ctab:hover{color:var(--text)}
+.ctab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.ctab-panel{display:none}
+.ctab-panel.active{display:block}
+
+/* Preview */
+.preview-box{background:#000;border-radius:3px;overflow:hidden;position:relative}
+.preview-box img{width:100%;display:block}
+.preview-box .live-tag{position:absolute;top:8px;left:8px;background:var(--err);color:#fff;font-family:var(--mono);font-size:8px;font-weight:500;padding:2px 6px;border-radius:1px;letter-spacing:.1em}
+.preview-placeholder{width:100%;aspect-ratio:16/9;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--text3);font-family:var(--mono);font-size:10px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:500;display:none}
+.modal-overlay.open{display:flex}
+.modal{background:var(--s1);border:1px solid var(--border2);border-radius:4px;padding:28px;width:380px}
+.modal-title{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.modal-field{margin-bottom:14px}
+.modal-field label{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.modal-field input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:2px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:12px;outline:none;transition:border-color .2s}
+.modal-field input:focus{border-color:var(--accent)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+
+/* Toast */
+#toast{position:fixed;bottom:20px;right:20px;background:var(--s1);border:1px solid var(--border2);border-left:3px solid var(--accent);padding:10px 16px;border-radius:3px;font-family:var(--mono);font-size:11px;opacity:0;transform:translateY(6px);transition:all .25s;pointer-events:none;z-index:1000;max-width:300px}
+#toast.show{opacity:1;transform:translateY(0)}
+#toast.err{border-left-color:var(--err)}
+#toast.warn{border-left-color:var(--warn)}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.flex{display:flex}.gap8{gap:8px}.gap12{gap:12px}.flex1{flex:1}.mt8{margin-top:8px}.mt12{margin-top:12px}.mb12{margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="logo"><div class="logo-dot"></div>SONY IPELA</div>
+  <div class="logo-sub">Multi-Camera Monitor · SNC-RZ25P</div>
+  <div class="hspacer"></div>
+  <button class="hbtn active" onclick="showView('dashboard',this)">Dashboard</button>
+  <button class="hbtn" onclick="showView('log',this)">Log de eventos</button>
+</header>
+
+<div class="body">
+
+<!-- ── Sidebar ── -->
+<aside>
+  <div class="aside-title">Camaras</div>
+  <div class="cam-list" id="cam-list"></div>
+  <div class="aside-add">
+    <button class="btn-add" onclick="openAddModal()">+ Añadir camara</button>
+  </div>
+</aside>
+
+<!-- ── Main ── -->
+<main>
+
+  <!-- Dashboard -->
+  <div class="view active" id="view-dashboard">
+    <div class="dash-grid" id="dash-grid">
+      <div class="dash-empty" id="dash-empty">
+        <div style="font-size:28px;opacity:.3">📷</div>
+        <div>No hay camaras configuradas</div>
+        <div style="color:var(--text3);font-size:10px">Usa "Añadir camara" en el panel izquierdo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Control panel -->
+  <div class="view" id="view-control">
+    <div class="ctrl-header">
+      <button class="ctrl-back" onclick="showView('dashboard',null)">← Volver</button>
+      <div>
+        <div class="ctrl-camname" id="ctrl-camname">—</div>
+        <div class="ctrl-camip" id="ctrl-camip">—</div>
+      </div>
+      <div class="ctrl-status offline" id="ctrl-status">OFFLINE</div>
+      <button class="btn btn-sm btn-err" onclick="deleteCurrentCam()">Eliminar</button>
+    </div>
+    <div class="ctrl-tabs">
+      <div class="ctab active" onclick="switchCtab('ptz',this)">PTZ</div>
+      <div class="ctab" onclick="switchCtab('image',this)">Imagen</div>
+      <div class="ctab" onclick="switchCtab('network',this)">Red</div>
+      <div class="ctab" onclick="switchCtab('system',this)">Sistema</div>
+    </div>
+    <div class="control-wrap" id="ctrl-content"></div>
+  </div>
+
+  <!-- Log -->
+  <div class="view" id="view-log">
+    <div class="log-wrap">
+      <div class="log-toolbar">
+        <select class="log-filter" id="log-filter" onchange="renderLog()">
+          <option value="">Todos los niveles</option>
+          <option value="INFO">INFO</option>
+          <option value="WARN">WARN</option>
+          <option value="ERR">ERR</option>
+        </select>
+        <input type="text" class="net-input" style="width:180px;margin-top:0" id="log-search" placeholder="Buscar..." oninput="renderLog()">
+        <button class="btn btn-sm" onclick="loadLog()">↻ Actualizar</button>
+        <div class="flex1"></div>
+        <div id="log-count" style="font-family:var(--mono);font-size:10px;color:var(--text3)"></div>
+      </div>
+      <div class="log-table-wrap">
+        <table>
+          <thead><tr><th>Hora</th><th>Nivel</th><th>Camara</th><th>Mensaje</th></tr></thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ── Add Camera Modal ── -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Añadir camara</div>
+    <div class="modal-field"><label>Nombre</label><input type="text" id="m-name" placeholder="Cámara Entrada"></div>
+    <div class="modal-field"><label>IP</label><input type="text" id="m-ip" placeholder="192.168.1.100"></div>
+    <div class="modal-field"><label>Usuario</label><input type="text" id="m-user" value="admin"></div>
+    <div class="modal-field"><label>Contraseña</label><input type="password" id="m-pass" placeholder="••••••••"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveCamera()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+let TOKEN = null;
+let cameras = {};
+let camStatus = {};
+let currentCamId = null;
+let presets = {};           // { camId: { slot: {name} } }
+let moveInterval = null;
+let snapshotTimers = {};
+let editingCamId = null;
+let logData = [];
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+async function init() {
+  try {
+    const r = await fetch('/api/session');
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    TOKEN = d.token;
+    await loadCameras();
+    setInterval(refreshStatus, 10000);
+    setInterval(loadLog, 30000);
+    loadLog();
+  } catch(e) {
+    toast('Error de sesion: ' + e.message, 'err');
+  }
+}
+
+// ── API ───────────────────────────────────────────────────────────────────────
+async function api(method, path, body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json', 'x-session-token': TOKEN } };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch('/api' + path, opts);
+  return r.json();
+}
+const GET  = p => api('GET',  p);
+const POST = (p,b) => api('POST', p, b);
+const PUT  = (p,b) => api('PUT',  p, b);
+const DEL  = p => api('DELETE', p);
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+let _tt;
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show ' + (type === 'err' ? 'err' : type === 'warn' ? 'warn' : '');
+  clearTimeout(_tt);
+  _tt = setTimeout(() => el.className = '', 3000);
+}
+
+// ── Views ─────────────────────────────────────────────────────────────────────
+function showView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.hbtn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (id === 'log') loadLog();
+}
+
+// ── Cameras ───────────────────────────────────────────────────────────────────
+async function loadCameras() {
+  const r = await GET('/cameras');
+  if (!r.ok) return;
+  cameras = {};
+  r.cameras.forEach(c => { cameras[c.id] = c; camStatus[c.id] = c.status; });
+  renderSidebar();
+  renderDashboard();
+}
+
+async function refreshStatus() {
+  const r = await GET('/status');
+  if (!r.ok) return;
+  camStatus = r.status;
+  renderSidebar();
+  renderDashboardStatus();
+  if (currentCamId) updateCtrlStatus();
+}
+
+function renderSidebar() {
+  const list = document.getElementById('cam-list');
+  const cams = Object.values(cameras);
+  list.innerHTML = cams.length === 0
+    ? '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--text3)">Sin camaras</div>'
+    : cams.map(c => {
+        const s = camStatus[c.id] || {};
+        const on = s.online;
+        const active = currentCamId === c.id ? 'active' : '';
+        return `<div class="cam-item ${active}" onclick="openControl('${c.id}')">
+          <div class="cam-dot ${on?'online':'offline'}"></div>
+          <div class="cam-info">
+            <div class="cam-name">${esc(c.name)}</div>
+            <div class="cam-ip">${esc(c.ip)}</div>
+          </div>
+          <div class="cam-latency">${s.latency ? s.latency+'ms' : ''}</div>
+        </div>`;
+      }).join('');
+}
+
+function renderDashboard() {
+  const grid = document.getElementById('dash-grid');
+  const empty = document.getElementById('dash-empty');
+  const cams = Object.values(cameras);
+  if (cams.length === 0) { empty.style.display = ''; return; }
+  empty.style.display = 'none';
+
+  // Keep existing cards, add/remove as needed
+  const existing = new Set([...grid.querySelectorAll('.dash-card')].map(el => el.dataset.id));
+  const current  = new Set(cams.map(c => c.id));
+
+  // Remove deleted
+  existing.forEach(id => { if (!current.has(id)) grid.querySelector(`[data-id="${id}"]`)?.remove(); });
+
+  // Add new
+  cams.forEach(c => {
+    if (!existing.has(c.id)) {
+      const div = document.createElement('div');
+      div.className = 'dash-card';
+      div.dataset.id = c.id;
+      div.onclick = () => openControl(c.id);
+      div.innerHTML = `
+        <div class="dash-card-header">
+          <div class="cam-dot offline" id="dd-dot-${c.id}"></div>
+          <div class="dash-card-name">${esc(c.name)}</div>
+          <div class="dash-card-status offline" id="dd-status-${c.id}">OFFLINE</div>
+        </div>
+        <div id="dd-thumb-wrap-${c.id}" class="dash-thumb-placeholder">Sin señal</div>
+        <div class="dash-card-footer">
+          <div class="dash-stat">IP <span>${esc(c.ip)}</span></div>
+          <div class="dash-stat" id="dd-latency-${c.id}"></div>
+          <div class="dash-stat" id="dd-seen-${c.id}"></div>
+        </div>`;
+      grid.appendChild(div);
+      scheduleThumb(c.id);
+    }
+  });
+
+  renderDashboardStatus();
+}
+
+function renderDashboardStatus() {
+  Object.values(cameras).forEach(c => {
+    const s = camStatus[c.id] || {};
+    const on = s.online;
+    const dot = document.getElementById('dd-dot-' + c.id);
+    const st  = document.getElementById('dd-status-' + c.id);
+    const lat = document.getElementById('dd-latency-' + c.id);
+    const seen= document.getElementById('dd-seen-' + c.id);
+    const card= document.querySelector(`.dash-card[data-id="${c.id}"]`);
+    if (!dot) return;
+    dot.className  = 'cam-dot ' + (on ? 'online' : 'offline');
+    st.className   = 'dash-card-status ' + (on ? 'online' : 'offline');
+    st.textContent = on ? 'ONLINE' : 'OFFLINE';
+    lat.innerHTML  = on && s.latency ? `Latencia <span>${s.latency}ms</span>` : '';
+    seen.innerHTML = s.lastSeen ? `Visto <span>${timeAgo(s.lastSeen)}</span>` : '';
+    card.className = 'dash-card' + (on ? '' : ' offline');
+  });
+}
+
+function scheduleThumb(camId) {
+  clearInterval(snapshotTimers[camId]);
+  const refresh = () => {
+    const wrap = document.getElementById('dd-thumb-wrap-' + camId);
+    if (!wrap) { clearInterval(snapshotTimers[camId]); return; }
+    const s = camStatus[camId] || {};
+    if (!s.online) return;
+    const img = new Image();
+    img.className = 'dash-thumb';
+    img.src = `/api/${camId}/snapshot?t=${Date.now()}`;
+    img.onload = () => { wrap.className = 'preview-box'; wrap.innerHTML = ''; wrap.appendChild(img); };
+  };
+  refresh();
+  snapshotTimers[camId] = setInterval(refresh, 8000);
+}
+
+// ── Control panel ─────────────────────────────────────────────────────────────
+function openControl(camId) {
+  currentCamId = camId;
+  const c = cameras[camId];
+  document.getElementById('ctrl-camname').textContent = c.name;
+  document.getElementById('ctrl-camip').textContent   = c.ip;
+  updateCtrlStatus();
+  renderCtrlContent('ptz');
+  // Reset tabs
+  document.querySelectorAll('.ctab').forEach((t,i) => t.classList.toggle('active', i===0));
+  showView('control', null);
+  // highlight sidebar
+  renderSidebar();
+}
+
+function updateCtrlStatus() {
+  const s = camStatus[currentCamId] || {};
+  const el = document.getElementById('ctrl-status');
+  if (!el) return;
+  el.textContent = s.online ? `ONLINE · ${s.latency||0}ms` : 'OFFLINE';
+  el.className = 'ctrl-status ' + (s.online ? 'online' : 'offline');
+}
+
+function switchCtab(tab, el) {
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderCtrlContent(tab);
+}
+
+function renderCtrlContent(tab) {
+  const c = cameras[currentCamId];
+  const wrap = document.getElementById('ctrl-content');
+
+  if (tab === 'ptz') {
+    const ps = presets[currentCamId] || {};
+    wrap.innerHTML = `
+      <div class="card">
+        <div class="card-hd">Joystick Pan / Tilt / Zoom</div>
+        <div class="card-bd">
+          <div class="ptz-wrap">
+            <div>
+              <div class="jpad">
+                <div class="jbtn jempty"></div>
+                <div class="jbtn" id="jup"    onmousedown="mv(0,1,0)"  onmouseup="ms()" onmouseleave="ms()">▲</div>
+                <div class="jbtn jempty"></div>
+                <div class="jbtn" id="jleft"  onmousedown="mv(-1,0,0)" onmouseup="ms()" onmouseleave="ms()">◀</div>
+                <div class="jbtn jcenter"     onclick="ptzHome()">⌖<br><span style="font-size:8px">HOME</span></div>
+                <div class="jbtn" id="jright" onmousedown="mv(1,0,0)"  onmouseup="ms()" onmouseleave="ms()">▶</div>
+                <div class="jbtn jempty"></div>
+                <div class="jbtn" id="jdown"  onmousedown="mv(0,-1,0)" onmouseup="ms()" onmouseleave="ms()">▼</div>
+                <div class="jbtn jempty"></div>
+              </div>
+              <div class="speed-row">
+                <label>Velocidad</label>
+                <input type="range" id="ptz-speed" min="1" max="7" value="3"
+                  oninput="document.getElementById('spv').textContent=this.value">
+                <span class="sval" id="spv">3</span>
+              </div>
+            </div>
+            <div class="zoom-col">
+              <div class="zbtn" onmousedown="mv(0,0,1)" onmouseup="ms()" onmouseleave="ms()">+</div>
+              <div class="zlabel">ZOOM</div>
+              <div class="zbtn" onmousedown="mv(0,0,-1)" onmouseup="ms()" onmouseleave="ms()">−</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">Vista previa <button class="btn btn-sm" onclick="refreshCtrlSnap()">↻</button></div>
+        <div class="card-bd" style="padding:0">
+          <div class="preview-box" id="ctrl-preview">
+            <div class="preview-placeholder">Click ↻ para capturar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="grid-column:1/-1">
+        <div class="card-hd">Presets <span style="color:var(--text3);font-size:9px;font-weight:normal">Click=ir · ⊕=guardar posicion actual</span></div>
+        <div class="card-bd">
+          <div class="preset-grid" id="preset-grid">
+            ${Array.from({length:12},(_,i)=>{
+              const p=ps[i+1];
+              return `<div class="pbtn ${p?'set':''}" onclick="ptzRecall(${i+1})">
+                <span class="pnum">${i+1}</span>
+                <span class="pname">${p?esc(p.name):'—'}</span>
+                <span class="psave" onclick="ptzSave(event,${i+1})">⊕</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  else if (tab === 'image') {
+    wrap.innerHTML = `
+      <div class="card">
+        <div class="card-hd">Exposicion y Brillo</div>
+        <div class="card-bd">
+          <div class="field"><label>Modo Exposicion</label>
+            <select onchange="imgSet('ExposureMode',this.value)">
+              <option value="auto">Auto</option><option value="manual">Manual</option>
+              <option value="shutter">Priority Shutter</option><option value="iris">Priority Iris</option>
+            </select></div>
+          ${imgSlider('Brillo','Brightness',0,10,5)}
+          ${imgSlider('Contraste','Contrast',0,10,5)}
+          ${imgSlider('Saturacion','ChromaSuppress',0,10,5)}
+          ${imgSlider('Nitidez','Sharpness',0,10,5)}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">Video y Color</div>
+        <div class="card-bd">
+          <div class="field"><label>Balance de Blancos</label>
+            <select onchange="imgSet('WhiteBalance',this.value)">
+              <option value="auto">Auto</option><option value="indoor">Interior 3200K</option>
+              <option value="outdoor">Exterior 5800K</option><option value="manual">Manual</option>
+            </select></div>
+          <div class="field"><label>Formato</label>
+            <select onchange="imgSet('VideoFormat',this.value)">
+              <option value="mpeg4">MPEG-4</option><option value="jpeg">JPEG</option>
+            </select></div>
+          <div class="field"><label>Resolucion</label>
+            <select onchange="imgSet('ImageSize',this.value)">
+              <option value="640x480">640×480 VGA</option>
+              <option value="320x240">320×240 QVGA</option>
+              <option value="160x120">160×120</option>
+            </select></div>
+          <div class="field"><label>Framerate</label>
+            <select onchange="imgSet('FrameRate',this.value)">
+              ${[25,20,15,10,6,5,3,2,1].map(f=>`<option value="${f}">${f} fps</option>`).join('')}
+            </select></div>
+          <div class="field"><label>Dia / Noche</label>
+            <select onchange="imgSet('IRCutFilter',this.value)">
+              <option value="auto">Auto</option><option value="on">Dia</option><option value="off">Noche</option>
+            </select></div>
+          <div class="field"><label>Flip</label>
+            <select onchange="imgSet('Flip',this.value)">
+              <option value="off">Normal</option><option value="on">Volteado (techo)</option>
+            </select></div>
+        </div>
+      </div>`;
+  }
+
+  else if (tab === 'network') {
+    wrap.innerHTML = `
+      <div class="card">
+        <div class="card-hd">Direccion IP</div>
+        <div class="card-bd">
+          <div class="field"><label>Modo</label>
+            <select id="n-mode" style="width:100%"><option value="static">Estatico</option><option value="dhcp">DHCP</option></select></div>
+          <div class="field"><label>Direccion IP</label><input class="net-input" id="n-ip" placeholder="192.168.1.100"></div>
+          <div class="field"><label>Mascara</label><input class="net-input" id="n-mask" placeholder="255.255.255.0"></div>
+          <div class="field"><label>Gateway</label><input class="net-input" id="n-gw" placeholder="192.168.1.1"></div>
+          <div class="field"><label>DNS 1</label><input class="net-input" id="n-dns1" placeholder="8.8.8.8"></div>
+          <div class="field"><label>DNS 2</label><input class="net-input" id="n-dns2" placeholder="8.8.4.4"></div>
+          <button class="btn btn-primary" onclick="applyNet()">Aplicar</button>
+          <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--text3)">⚠ La camara se reiniciara</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">Puertos y NTP</div>
+        <div class="card-bd">
+          <div class="field"><label>Puerto HTTP</label><input class="net-input" id="n-http" placeholder="80"></div>
+          <div class="field"><label>Puerto RTSP</label><input class="net-input" id="n-rtsp" placeholder="554"></div>
+          <div class="field"><label>Servidor NTP</label><input class="net-input" id="n-ntp" placeholder="pool.ntp.org"></div>
+          <div class="field"><label>Hostname</label><input class="net-input" id="n-host" placeholder="SNC-RZ25P"></div>
+          <button class="btn" onclick="applyPorts()">Aplicar puertos</button>
+        </div>
+      </div>`;
+  }
+
+  else if (tab === 'system') {
+    const s = camStatus[currentCamId] || {};
+    const c2 = cameras[currentCamId];
+    wrap.innerHTML = `
+      <div class="card">
+        <div class="card-hd">Estado <button class="btn btn-sm" onclick="loadSysInfo()">↻</button></div>
+        <div class="card-bd" style="padding:0">
+          <table class="info-table" id="sys-table">
+            <tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Estado</td>
+                <td style="padding:8px 14px;font-family:var(--mono);font-size:11px;color:${s.online?'var(--ok)':'var(--err)'}">${s.online?'EN LINEA':'DESCONECTADA'}</td></tr>
+            <tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Latencia</td>
+                <td style="padding:8px 14px;font-family:var(--mono);font-size:11px">${s.latency||'—'} ms</td></tr>
+            <tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">Ultimo contacto</td>
+                <td style="padding:8px 14px;font-family:var(--mono);font-size:11px">${s.lastSeen ? new Date(s.lastSeen).toLocaleString() : '—'}</td></tr>
+          </table>
+          <div id="sys-extra"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">URLs de stream</div>
+        <div class="card-bd" style="font-family:var(--mono);font-size:10px;line-height:2.2;color:var(--text2)">
+          <div>MJPEG: <span style="color:var(--accent)">http://${c2.ip}/image</span></div>
+          <div>RTSP:  <span style="color:var(--accent)">rtsp://${c2.ip}/video1</span></div>
+          <div>HTTP:  <span style="color:var(--accent)">http://${c2.ip}/</span></div>
+        </div>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <div class="card-hd">Acciones</div>
+        <div class="card-bd flex gap8">
+          <button class="btn" onclick="sysAction('reboot')">↺ Reiniciar</button>
+          <button class="btn btn-warn" onclick="sysAction('factoryreset')">⚠ Reset fabrica</button>
+          <button class="btn btn-sm" style="margin-left:auto" onclick="openEditModal()">✎ Editar camara</button>
+        </div>
+      </div>`;
+    loadSysInfo();
+  }
+}
+
+async function loadSysInfo() {
+  const r = await POST(`/${currentCamId}/inquiry/system`);
+  const extra = document.getElementById('sys-extra');
+  if (!extra) return;
+  if (!r.ok) { extra.innerHTML = ''; return; }
+  const rows = [
+    ['Modelo',   r.data.ModelName   || r.data.modelName  || '—'],
+    ['Serial',   r.data.SerialNumber|| r.data.serial      || '—'],
+    ['Firmware', r.data.SoftVersion || r.data.firmware    || '—'],
+  ];
+  extra.innerHTML = rows.map(([k,v]) =>
+    `<tr><td style="padding:8px 14px;color:var(--text2);font-family:var(--mono);font-size:11px">${k}</td>
+         <td style="padding:8px 14px;font-family:var(--mono);font-size:11px">${v}</td></tr>`
+  ).join('');
+}
+
+function imgSlider(label, param, min, max, def) {
+  const id = 'sl-'+param;
+  return `<div class="img-param">
+    <div class="ip-hd"><span class="ip-name">${label}</span><span class="ip-val" id="v-${id}">${def}</span></div>
+    <input type="range" class="islider" id="${id}" min="${min}" max="${max}" value="${def}"
+      oninput="document.getElementById('v-${id}').textContent=this.value"
+      onchange="imgSet('${param}',this.value)">
+  </div>`;
+}
+
+// ── PTZ actions ───────────────────────────────────────────────────────────────
+function mv(pan, tilt, zoom) {
+  const spd = parseInt(document.getElementById('ptz-speed')?.value || 3);
+  const send = () => POST(`/${currentCamId}/ptz/move`, { pan: pan*spd, tilt: tilt*spd, zoom: zoom*spd });
+  send();
+  moveInterval = setInterval(send, 400);
+}
+function ms() { clearInterval(moveInterval); POST(`/${currentCamId}/ptz/stop`); }
+async function ptzHome() {
+  await POST(`/${currentCamId}/ptz/home`);
+  toast('Posicion HOME');
+}
+async function ptzSave(e, slot) {
+  e.stopPropagation();
+  const name = prompt(`Nombre para preset ${slot}:`, `Pos ${slot}`);
+  if (name === null) return;
+  const r = await POST(`/${currentCamId}/ptz/preset/save`, { slot, name });
+  if (r.ok) {
+    if (!presets[currentCamId]) presets[currentCamId] = {};
+    presets[currentCamId][slot] = { name };
+    toast(`Preset ${slot} guardado`);
+    renderCtrlContent('ptz');
+  } else toast(r.error, 'err');
+}
+async function ptzRecall(slot) {
+  if (!presets[currentCamId]?.[slot]) return;
+  const r = await POST(`/${currentCamId}/ptz/preset/recall`, { slot });
+  if (r.ok) toast(`Preset ${slot}`);
+  else toast(r.error, 'err');
+}
+
+// ── Image & network ───────────────────────────────────────────────────────────
+async function imgSet(param, value) {
+  const r = await POST(`/${currentCamId}/image/set`, { params: { [param]: value } });
+  if (r.ok) toast(`${param} → ${value}`);
+  else toast(r.error, 'err');
+}
+async function applyNet() {
+  if (!confirm('Aplicar nueva configuracion de red? La camara se reiniciara.')) return;
+  const params = {
+    IPAddress: document.getElementById('n-ip').value,
+    SubnetMask: document.getElementById('n-mask').value,
+    DefaultGateway: document.getElementById('n-gw').value,
+    DNS1: document.getElementById('n-dns1').value,
+    DNS2: document.getElementById('n-dns2').value,
+    DHCPMode: document.getElementById('n-mode').value,
+  };
+  const r = await POST(`/${currentCamId}/network/set`, { params });
+  if (r.ok) toast('Red aplicada. Reiniciando...', 'warn');
+  else toast(r.error, 'err');
+}
+async function applyPorts() {
+  const params = {
+    HTTPPort: document.getElementById('n-http').value,
+    RTSPPort: document.getElementById('n-rtsp').value,
+    NTPServer: document.getElementById('n-ntp').value,
+    HostName: document.getElementById('n-host').value,
+  };
+  const r = await POST(`/${currentCamId}/network/set`, { params });
+  if (r.ok) toast('Puertos actualizados');
+  else toast(r.error, 'err');
+}
+async function sysAction(action) {
+  if (!confirm(`Confirmar: ${action}?`)) return;
+  await POST(`/${currentCamId}/image/set`, { params: { [action]: '1' } });
+  toast('Comando enviado', 'warn');
+}
+
+// ── Snapshot ──────────────────────────────────────────────────────────────────
+function refreshCtrlSnap() {
+  const box = document.getElementById('ctrl-preview');
+  if (!box) return;
+  const img = new Image();
+  img.src = `/api/${currentCamId}/snapshot?t=${Date.now()}`;
+  img.onload = () => { box.innerHTML = '<div class="live-tag">LIVE</div>'; box.appendChild(img); img.style.width='100%'; };
+  img.onerror = () => { box.innerHTML = '<div class="preview-placeholder">Sin senal de video</div>'; };
+}
+
+// ── Camera CRUD ───────────────────────────────────────────────────────────────
+function openAddModal() {
+  editingCamId = null;
+  document.getElementById('modal-title').textContent = 'Añadir camara';
+  document.getElementById('m-name').value = '';
+  document.getElementById('m-ip').value = '';
+  document.getElementById('m-user').value = 'admin';
+  document.getElementById('m-pass').value = '';
+  document.getElementById('modal-add').classList.add('open');
+}
+function openEditModal() {
+  const c = cameras[currentCamId];
+  editingCamId = currentCamId;
+  document.getElementById('modal-title').textContent = 'Editar camara';
+  document.getElementById('m-name').value = c.name;
+  document.getElementById('m-ip').value = c.ip;
+  document.getElementById('m-user').value = c.user || 'admin';
+  document.getElementById('m-pass').value = '';
+  document.getElementById('modal-add').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-add').classList.remove('open'); }
+
+async function saveCamera() {
+  const data = {
+    name: document.getElementById('m-name').value.trim(),
+    ip:   document.getElementById('m-ip').value.trim(),
+    user: document.getElementById('m-user').value.trim(),
+    pass: document.getElementById('m-pass').value,
+  };
+  if (!data.name || !data.ip || !data.user) { toast('Rellena todos los campos', 'err'); return; }
+  let r;
+  if (editingCamId) {
+    r = await PUT(`/cameras/${editingCamId}`, data);
+    if (r.ok) toast('Camara actualizada');
+  } else {
+    r = await POST('/cameras', data);
+    if (r.ok) toast('Camara añadida');
+  }
+  if (!r.ok) { toast(r.error, 'err'); return; }
+  closeModal();
+  await loadCameras();
+}
+
+async function deleteCurrentCam() {
+  const c = cameras[currentCamId];
+  if (!confirm(`Eliminar camara "${c.name}"?`)) return;
+  const r = await DEL(`/cameras/${currentCamId}`);
+  if (r.ok) {
+    toast('Camara eliminada', 'warn');
+    currentCamId = null;
+    await loadCameras();
+    showView('dashboard', document.querySelector('.hbtn'));
+  } else toast(r.error, 'err');
+}
+
+// ── Log ───────────────────────────────────────────────────────────────────────
+async function loadLog() {
+  const r = await GET('/log?limit=200');
+  if (!r.ok) return;
+  logData = r.log;
+  renderLog();
+}
+
+function renderLog() {
+  const filter = document.getElementById('log-filter').value;
+  const search = document.getElementById('log-search').value.toLowerCase();
+  const body   = document.getElementById('log-body');
+  const count  = document.getElementById('log-count');
+  let rows = logData;
+  if (filter) rows = rows.filter(e => e.level === filter);
+  if (search) rows = rows.filter(e => (e.msg+e.camId).toLowerCase().includes(search));
+  count.textContent = rows.length + ' entradas';
+  if (rows.length === 0) {
+    body.innerHTML = `<tr><td colspan="4" class="log-empty">Sin entradas</td></tr>`;
+    return;
+  }
+  body.innerHTML = rows.map(e => {
+    const camName = e.camId && cameras[e.camId] ? cameras[e.camId].name : e.camId || '—';
+    const t = new Date(e.ts).toLocaleTimeString();
+    const d = new Date(e.ts).toLocaleDateString();
+    return `<tr>
+      <td style="white-space:nowrap;color:var(--text2)">${d} ${t}</td>
+      <td class="lv-${e.level}">${e.level}</td>
+      <td style="color:var(--text2)">${esc(camName)}</td>
+      <td>${esc(e.msg)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function timeAgo(iso) {
+  const sec = Math.floor((Date.now() - new Date(iso)) / 1000);
+  if (sec < 60) return 'hace ' + sec + 's';
+  if (sec < 3600) return 'hace ' + Math.floor(sec/60) + 'm';
+  return 'hace ' + Math.floor(sec/3600) + 'h';
+}
+
+// Close modal on overlay click
+document.getElementById('modal-add').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+init();
+</script>
+</body>
+</html>
